@@ -1,0 +1,258 @@
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #1788ae;
+}
+
+.swiper-pagination-bullet {
+  background-color: #23b9eb;
+}
+
+#wrapper-canvas canvas {
+  max-width: 100%;
+}
+
+.title{
+  margin-right: 35px;
+}
+.aboutBtn{
+  margin-right: 58px;
+}
+.heading-title{
+  font-family: "Poppins", Sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  text-shadow: 1px 3px 11px rgba(0, 0, 0, .3);
+  font-size: 90px !important;
+}
+.about-title{
+  font-family: "Poppins", Sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  text-shadow: 1px 3px 11px rgba(0, 0, 0, .3);
+  font-size: 55px !important;
+}
+.elementor-heading-title{
+  font-family: "Poppins",Sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4em;
+  opacity: 1;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+}
+.about-heading-title{
+  font-family: "Poppins",Sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4em;
+  opacity: 1;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+}
+.project-description{
+  color: #fff;
+  font-family: "Roboto Mono", Sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2em;
+  opacity:1 !important;
+}
+.logo-header{
+   max-width: 182px;
+    width: 100%;
+    height: 100%;
+    max-height: 40px;
+    font-size: 24px;
+    display: block;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: rgb(112, 33, 186);
+  }
+  .text{
+    color: #fff;
+  }
+  /* Modal Background */
+.about-me {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); /* Transparent black overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow: auto;
+}
+
+/* Modal Content */
+.about-me-text {
+  background-color: #ffffff; /* White background for content */
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  padding: 20px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease-out; /* Optional animation */
+  color: #333; /* Dark text for readability */
+  overflow-y: auto;
+  max-height: 80%;
+}
+
+/* Modal Header */
+.about-me-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #4a90e2; /* Optional highlight color */
+  text-align: center;
+}
+
+/* Modal Details */
+.about-me-detail {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: #555; /* Medium gray for detail text */
+}
+
+.about-me-detail li {
+  list-style: none;
+  margin-bottom: 5px;
+  padding: 5px 0;
+}
+
+/* Highlight for Skills */
+.top-skills {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.mern {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Skill Icons Container */
+.top-skills-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left !important;
+  margin-left: 230px;
+  gap: 15px;
+  margin-top: 8px;
+  margin-bottom: 255px;
+}
+.hero-section{
+  margin-left: 1px;
+  margin-right: 66px;
+}
+/* Individual Skill Icon */
+.mongodb-icon,
+.express-icon,
+.react-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: left;
+}
+
+.tooltip {
+  font-size: 0.9rem;
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  display: none; /* Hidden by default */
+}
+
+.mongodb-icon:hover .tooltip,
+.express-icon:hover .tooltip,
+.react-icon:hover .tooltip {
+  display: block; /* Show on hover */
+}
+
+h2 {
+  margin-top: 5px;
+  font-size: 1.1rem;
+  color: inherit;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-me-text {
+      max-width: 90%;
+      padding: 15px;
+  }
+
+  .about-me-title {
+      font-size: 1.5rem;
+  }
+
+  .top-skills-icons {
+      gap: 10px;
+  }
+
+  h2 {
+      font-size: 1rem;
+  }
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+      transform: translateY(-50px);
+      opacity: 0;
+  }
+  to {
+      transform: translateY(0);
+      opacity: 1;
+  }
+}
+.tooltip {
+  display: inline-block;
+  position: absolute;
+  background: #333333;
+  color: #fff;
+  padding: 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.2s, opacity 0.2s;
+}
+
+.mongodb-icon:hover .tooltip,
+.express-icon:hover .tooltip,
+.react-icon:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.top-skills-icons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.top-skills-icons h2 {
+  text-align: center;
+  margin-top: 5px;
+}
