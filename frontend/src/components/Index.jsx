@@ -208,7 +208,7 @@ function Index() {
                                 borderColor: "rgb(112, 33, 186)", // Border color
                             }}
                         />
-                        <a href="https://github.com/Foysals/inventory_management_system" className="flex w-full relative justify-center sm:justify-start">
+                        <a href="https://park-dev.safeenforce.com/" className="flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full blur-sm"
@@ -314,7 +314,7 @@ function Index() {
                         </div>
                         <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block" />
-                        <a href="https://github.com/Foysals/cms" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+                        <a href="http://103.158.159.202:9111/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full blur-sm"
