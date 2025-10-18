@@ -1,10 +1,23 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
+import { AiFillPlaySquare  } from "react-icons/ai";
 
 function Index() {
     const [hover, setHover] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const currentYear = new Date().getFullYear();
+
+      const experiences = [
+    {
+      institution: "Moulik Solutions",
+      position: "Junior Web Developer",
+      cgpa: "2025",
+      duration: "2020 - 2024",
+      logo: "UIU" 
+    },
+    // Add more experiences here
+  ];
+
     return (
         <div>
             <div>
@@ -24,7 +37,19 @@ function Index() {
                             </div>
                         </path>
                     </header>
+                    {/* Background Image with Overlay */}
+                    {/* <div
+                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                        style={{
+                            backgroundImage: "url('./assets/images/foysal-website-hero.png')",
+                            height: 700,
+                        }}
+                    > */}
+                        {/* Dark overlay for better text readability */}
+                        {/* <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+                    </div> */}
                     <div className="absolute inset-0 hidden md:block" id="wrapper-canvas" />
+
                     <div className="flex -mt-10 relative">
                         <div className="w-full px-4 max-w-screen-xl mx-auto">
                             <path d="M314.899 203.5L314.899 349.43L162.5 209.053M314.899 203.5L283.037 203.586M314.899 203.5L337.881 203.586L381 171.109L314.899 171.109M162.5 209.053L118.044 170.96L157.5 171.109M162.5 209.053L65.5 301.465L20.5595 301.465L137.482 189.156M200.5 171.109L283.037 96.5L283.037 171.109M200.5 171.109L283.037 171.109M200.5 171.109L157.5 171.109M283.037 203.586L210.846 203.123L283.037 271.086L283.037 203.586ZM283.037 171.109L314.899 171.109M157.5 171.109L316.135 20.4322L314.899 171.109" stroke="url(#paint0_linear)" strokeWidth={10}>
@@ -35,7 +60,7 @@ function Index() {
                                             </stop></stop></linearGradient>
                                 </defs>
                                 <div className="relative ml-4 sm:ml-12 md:ml-12">
-                                    <h1 className="heading-title pointer-events-none text-center title text-4xl md:text-[64px] font-['Spartan'] mr-55">
+                                    <h1 className="pointer-events-none text-center title text-4xl md:text-[64px] font-['Spartan'] mr-55">
                                         Foysal Ahamed
                                     </h1>
                                     <p className="elementor-heading-title pointer-events-none aboutBtn text-center  my-4 md:my-8">
@@ -45,7 +70,7 @@ function Index() {
                                         <ul className="flex space-x-4 text-[#b0b2c3] ">
                                             <li>
                                                 <Link to="https://github.com/Foysals/Foysals" target="_blank">
-                                                <svg className="w-5 h-5 hover:text-white text-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                                    <svg className="w-5 h-5 hover:text-white text-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                                                         <path fillRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.52 9.52 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.85v2.75c0 .27.16.58.67.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10Z" clipRule="evenodd" />
                                                     </svg>
                                                 </Link>
@@ -92,53 +117,53 @@ function Index() {
                                             </svg>
                                         </button> */}
                                         <Link to="/about">
-                                        <button
-                                            className="py-2 px-5 rounded font-extrabold relative hover:scale-110 ease-in-out duration-100 group"
-                                            style={{
-                                                background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))",
-                                            }}
-                                            
-                                        >
-                                            About Me
-                                            <svg
-                                                xmlns:dc="http://purl.org/dc/elements/1.1/"
-                                                xmlns:cc="http://creativecommons.org/ns#"
-                                                xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-                                                xmlns:svg="http://www.w3.org/2000/svg"
-                                                xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-                                                xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-                                                version="1.1"
-                                                x="0px"
-                                                y="0px"
-                                                width={44}
-                                                height={44}
-                                                viewBox="0 0 100 100"
-                                                className="absolute top-1/2 -translate-y-1/2 -right-7 group-hover:-right-8 ease-in-out duration-100"
+                                            <button
+                                                className="py-2 px-5 rounded font-extrabold relative hover:scale-110 ease-in-out duration-100 group"
+                                                style={{
+                                                    background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))",
+                                                }}
+
                                             >
-                                                <g transform="translate(0,-952.36218)">
-                                                    <path
-                                                        style={{
-                                                            textIndent: 0,
-                                                            textTransform: "none",
-                                                            direction: "ltr",
-                                                            blockProgression: "tb",
-                                                            baselineShift: "baseline",
-                                                            color: "#000000",
-                                                            enableBackground: "accumulate",
-                                                        }}
-                                                        d="m 88.999835,1002.3621 c 0,-0.4628 -0.2799,-1.0773 -0.5639,-1.3755 l -15.9997,-17.00026 c -0.747,-0.7723 -1.9572,-0.8618 -2.8281,-0.078 -0.7786,0.7007 -0.798,2.0673 -0.078,2.8282 l 12.8435,13.62516 -69.37347,0 c -1.1046,0 -2,0.8954 -2,2 0,1.1046 0.8954,2.0001 2,2.0001 l 69.37347,0 -12.8435,13.6252 c -0.7199,0.7608 -0.6688,2.0938 0.078,2.8281 0.7885,0.7752 2.0925,0.7062 2.8281,-0.078 l 15.9997,-17.0002 c 0.4701,-0.4611 0.556,-0.9052 0.5639,-1.3748 z"
-                                                        fill="#fff"
-                                                        fillOpacity={1}
-                                                        stroke="white"
-                                                        strokeWidth={2}
-                                                        marker="none"
-                                                        visibility="visible"
-                                                        display="inline"
-                                                        overflow="visible"
-                                                    />
-                                                </g>
-                                            </svg>
-                                        </button>
+                                                About Me
+                                                <svg
+                                                    xmlns:dc="http://purl.org/dc/elements/1.1/"
+                                                    xmlns:cc="http://creativecommons.org/ns#"
+                                                    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                                                    xmlns:svg="http://www.w3.org/2000/svg"
+                                                    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                                                    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+                                                    version="1.1"
+                                                    x="0px"
+                                                    y="0px"
+                                                    width={44}
+                                                    height={44}
+                                                    viewBox="0 0 100 100"
+                                                    className="absolute top-1/2 -translate-y-1/2 -right-7 group-hover:-right-8 ease-in-out duration-100"
+                                                >
+                                                    <g transform="translate(0,-952.36218)">
+                                                        <path
+                                                            style={{
+                                                                textIndent: 0,
+                                                                textTransform: "none",
+                                                                direction: "ltr",
+                                                                blockProgression: "tb",
+                                                                baselineShift: "baseline",
+                                                                color: "#000000",
+                                                                enableBackground: "accumulate",
+                                                            }}
+                                                            d="m 88.999835,1002.3621 c 0,-0.4628 -0.2799,-1.0773 -0.5639,-1.3755 l -15.9997,-17.00026 c -0.747,-0.7723 -1.9572,-0.8618 -2.8281,-0.078 -0.7786,0.7007 -0.798,2.0673 -0.078,2.8282 l 12.8435,13.62516 -69.37347,0 c -1.1046,0 -2,0.8954 -2,2 0,1.1046 0.8954,2.0001 2,2.0001 l 69.37347,0 -12.8435,13.6252 c -0.7199,0.7608 -0.6688,2.0938 0.078,2.8281 0.7885,0.7752 2.0925,0.7062 2.8281,-0.078 l 15.9997,-17.0002 c 0.4701,-0.4611 0.556,-0.9052 0.5639,-1.3748 z"
+                                                            fill="#fff"
+                                                            fillOpacity={1}
+                                                            stroke="white"
+                                                            strokeWidth={2}
+                                                            marker="none"
+                                                            visibility="visible"
+                                                            display="inline"
+                                                            overflow="visible"
+                                                        />
+                                                    </g>
+                                                </svg>
+                                            </button>
                                         </Link>
                                     </div>
                                 </div>
@@ -195,7 +220,7 @@ function Index() {
                                     ></div>
                                     <img
                                         className="relative max-w-[450px] z-10 w-full rounded-md"
-                                        src="./assets/images/HisaabTrack1.png"
+                                        src="./assets/images/safeParkingImg.png"
                                         alt="Glowing Laptop"
                                     />
                                 </div>
@@ -203,48 +228,43 @@ function Index() {
                         </a>
                         <div className="w-full">
                             <h3 className="text-[#ffff] font-bold text-2xl md:text-4xl">
-                                HisaabTrack
+                                Safe Parking
                             </h3>
-                            <span className="text-[#459bd5] text-base md:text-lg">(A inventory Management System)</span>
+                            <span className="text-[#459bd5] text-base md:text-lg">(UK Smart Space Inventory & Booking System)</span>
                             <br />
-                            <Link to="https://github.com/Foysals/inventory_management_system" className='target="_blank"'>
-                            <span className="flex gap-1 bg-[#ffe578] text-black px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
-                                server side link
-                                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
+                            <Link to="https://park-dev.safeenforce.com/" className='target="_blank"'>
+                                <span className="flex gap-1 bg-[#ffe578] text-black px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
+                                    live link
+                                    <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                                         <polyline points="15 3 21 3 21 9" />
                                         <line x1={10} y1={14} x2={21} y2={3} />
                                     </svg>
-                            </span>
+                                </span>
                             </Link>
                             <br />
                             <p className="project-description mt-2">
-                                A fully automated system for tracking stock levels, product management, and sales reporting.
+                                Safe Parking is a UK-based, multi-role platform designed to efficiently connect drivers (Users) seeking parking with individuals and businesses (Space Owners) who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.
+
                             </p>
                             <ul className="flex flex-wrap gap-2 mt-2">
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #react.js
+                                    #Laravel
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #express.js
+                                    #mySql
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #node.js
+                                    #blade
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #redux
-                                </li>
-                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #mongoDB
-                                </li>
-                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #mongoose
-                                </li>
-                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #css
+                                    #tailwindCss
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
                                     #javascript
+                                </li>
+                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #restApi
                                 </li>
                             </ul>
                         </div>
@@ -257,14 +277,14 @@ function Index() {
                             <span className="text-[#47afa1] text-base md:text-lg">(A Company Management System)</span>
                             <br />
                             <Link to="https://github.com/Foysals/cms" className='target="_blank"'>
-                            <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
-                                server side link
-                                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
+                                <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
+                                    server side link
+                                    <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                                         <polyline points="15 3 21 3 21 9" />
                                         <line x1={10} y1={14} x2={21} y2={3} />
                                     </svg>
-                            </span>
+                                </span>
                             </Link>
                             <br />
                             <p className="project-description mt-2">
@@ -295,7 +315,7 @@ function Index() {
                         <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block" />
                         <a href="https://github.com/Foysals/cms" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
-                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+                            <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full blur-sm"
                                         style={{
@@ -330,7 +350,7 @@ function Index() {
                                     src="./assets/images/ecom-2.gif"
                                     alt="Glowing Laptop"
                                 />
-                               
+
                             </div>
                         </a>
                         <div className="w-full">
@@ -340,14 +360,14 @@ function Index() {
                             <span className="text-[#fc815c] text-base md:text-lg">(A Ecommerce Platfrom)</span>
                             <br />
                             <Link to="https://github.com/Foysals/E-Commerce-single-vendor" className='target="_blank"'>
-                            <span className="flex gap-1 bg-[#fc815c] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
-                                server side link
-                                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
+                                <span className="flex gap-1 bg-[#fc815c] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
+                                    server side link
+                                    <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                                         <polyline points="15 3 21 3 21 9" />
                                         <line x1={10} y1={14} x2={21} y2={3} />
                                     </svg>
-                            </span>
+                                </span>
                             </Link>
                             <br />
                             <p className="project-description mt-2">
@@ -386,14 +406,14 @@ function Index() {
                             <span className="text-[#ffe578] text-base md:text-lg">(A Work Tracker Platform)</span>
                             <br />
                             <Link to="https://github.com/Foysals/Task-Management-System-" className='target="_blank"'>
-                            <span className="flex gap-1 text-black bg-[#ffe578] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
-                                server side link
-                                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
+                                <span className="flex gap-1 text-black bg-[#ffe578] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
+                                    server side link
+                                    <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                                         <polyline points="15 3 21 3 21 9" />
                                         <line x1={10} y1={14} x2={21} y2={3} />
                                     </svg>
-                            </span>
+                                </span>
                             </Link>
                             <br />
                             <p className="project-description mt-2">
@@ -579,7 +599,67 @@ function Index() {
                         <div className="swiper-pagination" />
                     </div>
                 </section> */}
-                <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
+                 <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
+      <h2 
+        className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md"
+        style={{
+          color: "white",
+          borderColor: "rgb(112, 33, 186)",
+        }}
+      >
+        Work Experiences
+      </h2>
+      <br />
+      
+      {/* Experience Cards */}
+      <div className="space-y-6 mt-8">
+        {experiences.map((exp, index) => (
+          <div 
+            key={index}
+            className="bg-[#0a0a1a] border-2 rounded-lg overflow-hidden hover:border-purple-500 transition-all duration-300"
+            style={{
+              borderColor: "rgb(112, 33, 186)",
+            }}
+          >
+            <div className="flex flex-col md:flex-row items-center justify-between p-6 md:p-8">
+              {/* Left: Logo */}
+              {/* <div className="flex items-center mb-4 md:mb-0 md:w-1/4">
+                <div className="w-24 h-24 bg-white rounded-lg flex items-center justify-center p-3"> */}
+                  {/* Replace with actual logo image */}
+                  {/* <div className="text-orange-500 font-bold text-2xl border-4 border-orange-500 rounded-full w-20 h-20 flex items-center justify-center">
+                    {exp.logo}
+                  </div>
+                </div>
+              </div> */}
+
+              {/* Middle: Institution & Position */}
+              <div className="flex-1 md:px-8  text-center md:text-left">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">
+                    &nbsp;&nbsp; {exp.institution}
+                </h3>
+                <p className="text-gray-400 text-lg">
+                  &nbsp;&nbsp;{exp.position}
+                </p>
+                {/* <p className="text-gray-300 text-lg">
+                  <AiFillPlaySquare  />
+                </p> */}
+              </div>
+
+              {/* Right: CGPA */}
+              <div className="mt-4 md:mt-0 md:w-1/4 text-center md:text-right">
+                <div className="inline-block">
+                  <p className="text-gray-400 text-sm mb-1">May 2025 - Present   &nbsp;&nbsp;</p>
+                  <p className="text-4xl font-bold text-white">
+                    {/* {exp.cgpa} */}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+                {/* <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
                     <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md"
                         style={{
                             color: "white", // Set text color to white
@@ -631,7 +711,7 @@ function Index() {
                             </button>
                         </form>
                     </div>
-                </section>
+                </section> */}
                 <footer className="flex flex-col items-center pb-10">
                     <p className="text-xs text-gray-300">Foysal Ahamed © {currentYear}</p>
                     <br />

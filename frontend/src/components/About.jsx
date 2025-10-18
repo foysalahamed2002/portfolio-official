@@ -2,12 +2,24 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
 import { SiMongodb,SiMysql,SiExpress, SiReact,SiWordpress,SiPhp,SiJavascript } from "react-icons/si"; // Import React Icons
 import { FaLaravel,FaGithub  } from "react-icons/fa";
+import uiuLogo from '../../public/assets/images/ins-logo.png';
 <FaLaravel />
 
 function About() {
         const [hover, setHover] = useState(false);
         const [isOpen, setIsOpen] = useState(false);
         const currentYear = new Date().getFullYear();
+
+        const experiences = [
+    {
+      institution: "National Institute of Techonology",
+      position: "Computer Science and Engineering",
+    //   cgpa: "3.98 / 4.00",
+      duration: "2020 - 2024",
+      logo: "uiuLogo" // You can replace with actual logo
+    },
+    // Add more experiences here
+  ];
   return (
     <div>
     <div>
@@ -20,6 +32,16 @@ function About() {
                 </Link>
             </header>
         <div className="absolute inset-0 hidden md:block" id="wrapper-canvas" />
+                   <div
+                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                        style={{
+                            backgroundImage: "url('./assets/images/foysal-website-hero.png')",
+                            height: 700,
+                        }}
+                    >
+                        {/* Dark overlay for better text readability */}
+                        <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+                    </div>
             <div className="flex -mt-10 hero-section  relative">
                 <div className="w-full px-4 max-w-screen-xl mx-auto">
                     <path d="M314.899 203.5L314.899 349.43L162.5 209.053M314.899 203.5L283.037 203.586M314.899 203.5L337.881 203.586L381 171.109L314.899 171.109M162.5 209.053L118.044 170.96L157.5 171.109M162.5 209.053L65.5 301.465L20.5595 301.465L137.482 189.156M200.5 171.109L283.037 96.5L283.037 171.109M200.5 171.109L283.037 171.109M200.5 171.109L157.5 171.109M283.037 203.586L210.846 203.123L283.037 271.086L283.037 203.586ZM283.037 171.109L314.899 171.109M157.5 171.109L316.135 20.4322L314.899 171.109" stroke="url(#paint0_linear)" strokeWidth={10}>
@@ -43,7 +65,7 @@ function About() {
                 </div>
             </div>
            
-                  <div className="top-skills-icons" style={{ display: "flex", gap: "20px" }}>
+                  <div className="top-skills-icons w-full px-4 max-w-screen-xl mx-auto hero-section  relative" style={{ display: "flex", gap: "20px" }}>
                      {/* laravel Icon */}
                      <div className="react-icon" style={{ textAlign: "center" }}>
                           <div className="tooltip">Laravel</div>
@@ -99,9 +121,71 @@ function About() {
                           <h2 style={{ color: "#fff" }}>G</h2>
                       </div>
                   </div>
-           
-            
         </section>
+          <section className="max-w-screen-xl  mx-auto px-8 pb-12  mt-0" id='connect'>
+      <h2 
+        className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md"
+        style={{
+          color: "white",
+          borderColor: "rgb(112, 33, 186)",
+        }}
+      >
+       Education
+      </h2>
+      <br />
+      
+      {/* Experience Cards */}
+      <div className="space-y-6 mt-0 ">
+        {experiences.map((exp, index) => (
+          <div 
+            key={index}
+            className="bg-[#0a0a1a] border-2 rounded-md overflow-hidden hover:border-purple-500 transition-all duration-300"
+            style={{
+              borderColor: "rgb(112, 33, 186)",
+             
+            }}
+          >
+            <div className="flex flex-col md:flex-row items-center justify-between p-6 md:p-8">
+              {/* Left: Logo */}
+              {/* <div className="flex items-center mb-4 md:mb-0 md:w-1/4">
+                <div className="w-24 h-24   flex items-center justify-center p-3"> */}
+                  {/* Replace with actual logo image */}
+                  {/* <div className="text-orange-500 font-bold text-2xl border-4 border-orange-500 rounded-full w-20 h-20 flex items-center justify-center"> */}
+                    {/* {exp.logo} */}
+                     {/* <img
+                                        className="relative max-w-[10px]  w- rounded-md"
+                                        src="./assets/images/ins-logo.png"
+                                        alt="Glowing Laptop"
+                                    /> */}
+                  {/* </div>
+                </div>
+              </div> */}
+
+              {/* Middle: Institution & Position */}
+             <div className="flex-1 md:px-8  text-center md:text-left">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">
+                     &nbsp;&nbsp;{exp.institution}
+                </h3>
+                <p className="text-gray-300 text-lg">
+                  {exp.position}
+                </p>
+              </div>
+
+              {/* Right: CGPA */}
+              <div className="mt-4 md:mt-0 md:w-1/4 text-center md:text-right">
+                <div className="inline-block">
+                  <p className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">Duration</p>
+                  <p className="text-gray-300 text-lg">
+                    {exp.duration}   &nbsp;&nbsp;
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+        
    
 
       {/* footer */}

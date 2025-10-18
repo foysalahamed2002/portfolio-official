@@ -43,6 +43,8 @@
   letter-spacing: 2.2px;
   text-shadow: 1px 3px 11px rgba(0, 0, 0, .3);
   font-size: 55px !important;
+  color: rgb(112, 33, 186);
+  
 }
 .elementor-heading-title{
   font-family: "Poppins",Sans-serif;
@@ -61,6 +63,7 @@
   opacity: 1;
   text-transform: uppercase;
   letter-spacing: 2.2px;
+  color: rgb(112, 33, 186);
 }
 .project-description{
   color: #fff;
@@ -157,6 +160,8 @@
   gap: 15px;
   margin-top: 8px;
   margin-bottom: 255px;
+  justify-content: center;
+  align-items: center;
 }
 .hero-section{
   margin-left: 1px;
