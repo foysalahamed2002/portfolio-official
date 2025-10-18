@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
-import { SiMongodb,SiMysql,SiExpress, SiReact,SiWordpress,SiPhp,SiJavascript } from "react-icons/si"; // Import React Icons
+import { SiMongodb,SiMysql,SiExpress, SiReact,SiWordpress,SiPhp,SiJavascript,SiNextdotjs } from "react-icons/si"; // Import React Icons
+import { FaFlutter } from "react-icons/fa6";
 import { FaLaravel,FaGithub  } from "react-icons/fa";
 import uiuLogo from '../../public/assets/images/ins-logo.png';
 <FaLaravel />
@@ -83,6 +84,18 @@ function About() {
                           <div className="tooltip">Express.JS</div>
                           <SiExpress style={{ color: "#FFFFFF", fontSize: "50px" }} />
                           <h2 style={{ color: "#FFFFFF" }}>E</h2>
+                      </div>
+                       {/* Next.js Icon */}
+                       <div className="express-icon" style={{ textAlign: "center" }}>
+                          <div className="tooltip">Next.JS</div>
+                          <SiNextdotjs style={{ color: "#000000ff", fontSize: "50px" }} />
+                          <h2 style={{ color: "#000000ff" }}>N</h2>
+                      </div>
+                       {/* Flutter  Icon */}
+                       <div className="express-icon" style={{ textAlign: "center" }}>
+                          <div className="tooltip">Flutter </div>
+                          <FaFlutter  style={{ color: "#31b7f6ff", fontSize: "50px" }} />
+                          <h2 style={{ color: "#31b7f6ff" }}>F</h2>
                       </div>
                       {/* MongoDB Icon */}
                       <div className="mongodb-icon" style={{ textAlign: "center" }}>

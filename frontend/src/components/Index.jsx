@@ -276,9 +276,9 @@ function Index() {
                             </h3>
                             <span className="text-[#47afa1] text-base md:text-lg">(A Company Management System)</span>
                             <br />
-                            <Link to="https://github.com/Foysals/cms" className='target="_blank"'>
+                            <Link to="http://103.158.159.202:9111/" className='target="_blank"'>
                                 <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
-                                    server side link
+                                    Live link
                                     <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                                         <polyline points="15 3 21 3 21 9" />
