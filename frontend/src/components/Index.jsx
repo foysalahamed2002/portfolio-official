@@ -9,19 +9,46 @@ function Index() {
 
       const experiences = [
     {
+      institution: "Wiki Tech Bd",
+      position: "Junior Software Engineer",
+      duration: "January 2026 - Present",
+    },
+     {
       institution: "Moulik Solutions",
       position: "Junior Web Developer",
-      cgpa: "2025",
-      duration: "2020 - 2024",
+      duration: "January 2025 - December 2025",
       logo: "UIU" 
     },
-    // Add more experiences here
+  ];
+
+  const education = [
+    {
+      institution: "National Institute of Technology",
+      position: "Computer Science and Engineering",
+      duration: "January 2021 - December 2025",
+    },
   ];
 
     return (
         <div>
             <div>
-                <section className="flex flex-col justify-between h-screen">
+                <section className="flex flex-col justify-between h-screen relative overflow-hidden">
+                    {/* Hero Background Image */}
+                    <div className="absolute inset-0 z-0">
+                        <img
+                            src="/assets/images/foysal-website-hero.png"
+                            alt="Hero Background"
+                            className="w-full h-full object-cover object-center"
+                            style={{ filter: 'grayscale(30%)' }}
+                        />
+                        {/* Dark gradient overlay for text readability */}
+                        <div
+                            className="absolute inset-0"
+                            style={{
+                                background: 'linear-gradient(to right, rgba(5,5,15,0.88) 0%, rgba(5,5,15,0.70) 50%, rgba(5,5,15,0.45) 100%)',
+                            }}
+                        />
+                    </div>
                     <header className="z-10 pointer-events-none flex items-center justify-between w-full px-4 mt-4 max-w-screen-xl mx-auto">
                         <Link to="/">
                             <h2 className="logo-header">
@@ -37,20 +64,9 @@ function Index() {
                             </div>
                         </path> */}
                     </header>
-                    {/* Background Image with Overlay */}
-                    {/* <div
-                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                        style={{
-                            backgroundImage: "url('./assets/images/foysal-website-hero.png')",
-                            height: 700,
-                        }}
-                    > */}
-                        {/* Dark overlay for better text readability */}
-                        {/* <div className="absolute inset-0 bg-black bg-opacity-60"></div>
-                    </div> */}
                     <div className="absolute inset-0 hidden md:block" id="wrapper-canvas" />
 
-                    <div className="flex -mt-10 relative">
+                    <div className="flex -mt-10 relative z-10">
                         <div className="w-full px-4 max-w-screen-xl mx-auto">
                             <path d="M314.899 203.5L314.899 349.43L162.5 209.053M314.899 203.5L283.037 203.586M314.899 203.5L337.881 203.586L381 171.109L314.899 171.109M162.5 209.053L118.044 170.96L157.5 171.109M162.5 209.053L65.5 301.465L20.5595 301.465L137.482 189.156M200.5 171.109L283.037 96.5L283.037 171.109M200.5 171.109L283.037 171.109M200.5 171.109L157.5 171.109M283.037 203.586L210.846 203.123L283.037 271.086L283.037 203.586ZM283.037 171.109L314.899 171.109M157.5 171.109L316.135 20.4322L314.899 171.109" stroke="url(#paint0_linear)" strokeWidth={10}>
                                 <defs>
@@ -60,13 +76,13 @@ function Index() {
                                             </stop></stop></linearGradient>
                                 </defs>
                                 <div className="relative ml-4 sm:ml-12 md:ml-12">
-                                    <h1 className="pointer-events-none text-center title text-4xl md:text-[64px] font-['Spartan'] mr-55">
+                                    <h1 className="pointer-events-none text-left title text-4xl md:text-[64px] font-['Spartan']">
                                         Foysal Ahamed
                                     </h1>
-                                    <p className="elementor-heading-title pointer-events-none aboutBtn text-center  my-4 md:my-8">
-                                        Web Developer
+                                    <p className="elementor-heading-title pointer-events-none aboutBtn text-left my-4 md:my-8">
+                                        Software Developer
                                     </p>
-                                    <div className="flex aboutBtn justify-center items-center">
+                                    <div className="flex aboutBtn justify-start items-center">
                                         <ul className="flex space-x-4 text-[#b0b2c3] ">
                                             <li>
                                                 <Link to="https://github.com/Foysals/Foysals" target="_blank">
@@ -107,7 +123,7 @@ function Index() {
                                     <br />
 
 
-                                    <div className="flex aboutBtn justify-center items-center min-h-screen">
+                                    <div className="flex aboutBtn justify-start items-center min-h-screen">
                                         {/* <button className="bg-[#4595eb]  py-2 px-5 rounded font-extrabold bg-gradient-to-l from-[#1595b6] to-[#1f2667e6] relative hover:scale-110 ease-in-out duration-100 group">
                                             About Me
                                             <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" x="0px" y="0px" width={44} height={44} viewBox="0 0 100 100" className="absolute top-1/2 -translate-y-1/2 -right-7 group-hover:-right-8 ease-in-out duration-100">
@@ -172,7 +188,7 @@ function Index() {
 
 
                     </div>
-                    <div className="relative self-center after:content-[''] after:absolute after:w-[2px] after:h-5 after:bg-[#444] after:left-1/2 after:-translate-x-1/2 after:top-[100px]">
+                    <div className="relative self-center z-10 after:content-[''] after:absolute after:w-[2px] after:h-5 after:bg-[#444] after:left-1/2 after:-translate-x-1/2 after:top-[100px]">
                         <a href="#work">
                             <button className="py-2 px-5 rounded font-extrabold bg-gradient-to-l relative hover:scale-110 ease-in-out duration-100 group mb-20"
                                 style={{
@@ -228,11 +244,11 @@ function Index() {
                         </a>
                         <div className="w-full">
                             <h3 className="text-[#ffff] font-bold text-2xl md:text-4xl">
-                                Safe Parking
+                                Park Happily
                             </h3>
                             <span className="text-[#459bd5] text-base md:text-lg">(UK Smart Space Inventory & Booking System)</span>
                             <br />
-                            <Link to="https://park-dev.safeenforce.com/" className='target="_blank"'>
+                            <Link to="https://parkhappily.com/" className='target="_blank"'>
                                 <span className="flex gap-1 bg-[#ffe578] text-black px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
                                     live link
                                     <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
@@ -244,12 +260,15 @@ function Index() {
                             </Link>
                             <br />
                             <p className="project-description mt-2">
-                                Safe Parking is a UK-based, multi-role platform designed to efficiently connect drivers (Users) seeking parking with individuals and businesses (Space Owners) who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.
+                                Park happily is a UK-based, multi-role platform designed to efficiently connect drivers (Users) seeking parking with individuals and businesses (Space Owners) who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.
 
                             </p>
                             <ul className="flex flex-wrap gap-2 mt-2">
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
                                     #Laravel
+                                </li>
+                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #Nextjs
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
                                     #mySql
@@ -272,11 +291,11 @@ function Index() {
                     <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="order-2 sm:order-1 w-full">
                             <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">
-                                Company Management System
+                                Muslim Hall
                             </h3>
-                            <span className="text-[#47afa1] text-base md:text-lg">(A Company Management System)</span>
+                            <span className="text-[#47afa1] text-base md:text-lg">(A Social media platfrom)</span>
                             <br />
-                            <Link to="http://103.158.159.202:9111/" className='target="_blank"'>
+                            <Link to="https://muslimhall.com/" className='target="_blank"'>
                                 <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
                                     Live link
                                     <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
@@ -288,24 +307,27 @@ function Index() {
                             </Link>
                             <br />
                             <p className="project-description mt-2">
-                                A web-based system designed to manage company members/partners, share prices, project income, and expense distribution efficiently.
-                                It automates financial operations, ensuring accurate calculations and transparency.
+                                MuslimHall is a social media platform that allows users to create posts, participate in
+                                contests, and publish blogs, focusing on community engagement and interactive user experience.
                             </p>
                             <ul className="flex flex-wrap gap-2 mt-2">
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #laravel
+                                </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
                                     #react.js
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #laravel
+                                    #inertia.js
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
                                     #mysql
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #bootstrap
+                                    #tailwindCss
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
-                                    #css
+                                    #aws
                                 </li>
                                 <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
                                     #javascript
@@ -314,7 +336,7 @@ function Index() {
                         </div>
                         <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block" />
-                        <a href="http://103.158.159.202:9111/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+                        <a href="https://muslimhall.com/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full blur-sm"
@@ -326,7 +348,7 @@ function Index() {
                                     ></div>
                                     <img
                                         className="relative max-w-[450px] z-10 w-full rounded-md"
-                                        src="./assets/images/cms.png"
+                                        src="./assets/images/muslim-hall-1.png"
                                         alt="Glowing Laptop"
                                     />
                                 </div>
@@ -398,7 +420,71 @@ function Index() {
                             </ul>
                         </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+                     <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+                        <div className="order-2 sm:order-1 w-full">
+                            <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">
+                                Company Management System
+                            </h3>
+                            <span className="text-[#47afa1] text-base md:text-lg">(A Company Management System)</span>
+                            <br />
+                            <Link to="http://103.158.159.202:9111/" className='target="_blank"'>
+                                <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
+                                    Live link
+                                    <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="feather feather-external-link">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                        <polyline points="15 3 21 3 21 9" />
+                                        <line x1={10} y1={14} x2={21} y2={3} />
+                                    </svg>
+                                </span>
+                            </Link>
+                            <br />
+                            <p className="project-description mt-2">
+                                A web-based system designed to manage company members/partners, share prices, project income, and expense distribution efficiently.
+                                It automates financial operations, ensuring accurate calculations and transparency.
+                            </p>
+                            <ul className="flex flex-wrap gap-2 mt-2">
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #react.js
+                                </li>
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #laravel
+                                </li>
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #mysql
+                                </li>
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #bootstrap
+                                </li>
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #css
+                                </li>
+                                <li className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+                                    #javascript
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
+                        <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block" />
+                        <a href="http://103.158.159.202:9111/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+                            <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+                                <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
+                                    <div className="absolute inset-0 rounded-full blur-sm"
+                                        style={{
+                                            background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))",
+                                            filter: "blur(60px)", // Smoothens the glow effect
+                                            zIndex: 0, // Sends the glow behind the image
+                                        }}
+                                    ></div>
+                                    <img
+                                        className="relative max-w-[450px] z-10 w-full rounded-md"
+                                        src="./assets/images/cms.png"
+                                        alt="Glowing Laptop"
+                                    />
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    {/* <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="order-2 sm:order-1 w-full">
                             <h3 className="text-[#ffe578] font-bold text-2xl md:text-4xl">
                                 TaskVault
@@ -467,7 +553,7 @@ function Index() {
                                 />
                             </div>
                         </a>
-                    </div>
+                    </div> */}
 
 
                     {/* <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
@@ -648,7 +734,7 @@ function Index() {
               {/* Right: CGPA */}
               <div className="mt-4 md:mt-0 md:w-1/4 text-center md:text-right">
                 <div className="inline-block">
-                  <p className="text-gray-400 text-sm mb-1">May 2025 - Present   &nbsp;&nbsp;</p>
+                  <p className="text-gray-400 text-sm mb-1">{ exp.duration}   &nbsp;&nbsp;</p>
                   <p className="text-4xl font-bold text-white">
                     {/* {exp.cgpa} */}
                   </p>
@@ -659,6 +745,92 @@ function Index() {
         ))}
       </div>
     </section>
+    
+      {/* Certifications and Training Cards */}
+     <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
+      <h2 
+        className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md"
+        style={{
+          color: "white",
+          borderColor: "rgb(112, 33, 186)",
+        }}
+      >
+        Certifications and Training
+      </h2>
+      <br />
+      
+      {/* Certifications and Training Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <img src="/assets/images/certificate-1.png" className='w-full max-w-[400px] mx-auto rounded-md hover:scale-105 transition-all duration-300' alt="Certificate 1" />
+        
+      </div>
+      
+    </section>
+
+      {/* Education Cards */}
+         <section className="max-w-screen-xl  mx-auto px-8 pb-12  mt-0" id='connect'>
+      <h2 
+        className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md"
+        style={{
+          color: "white",
+          borderColor: "rgb(112, 33, 186)",
+        }}
+      >
+       Education
+      </h2>
+      <br />
+      <div className="space-y-6 mt-0 ">
+        {education.map((exp, index) => (
+          <div 
+            key={index}
+            className="bg-[#0a0a1a] border-2 rounded-md overflow-hidden hover:border-purple-500 transition-all duration-300"
+            style={{
+              borderColor: "rgb(112, 33, 186)",
+             
+            }}
+          >
+            <div className="flex flex-col md:flex-row items-center justify-between p-6 md:p-8">
+              {/* Left: Logo */}
+              {/* <div className="flex items-center mb-4 md:mb-0 md:w-1/4">
+                <div className="w-24 h-24   flex items-center justify-center p-3"> */}
+                  {/* Replace with actual logo image */}
+                  {/* <div className="text-orange-500 font-bold text-2xl border-4 border-orange-500 rounded-full w-20 h-20 flex items-center justify-center"> */}
+                    {/* {exp.logo} */}
+                     {/* <img
+                                        className="relative max-w-[10px]  w- rounded-md"
+                                        src="./assets/images/ins-logo.png"
+                                        alt="Glowing Laptop"
+                                    /> */}
+                  {/* </div>
+                </div>
+              </div> */}
+
+              {/* Middle: Institution & Position */}
+             <div className="flex-1 md:px-8  text-center md:text-left">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">
+                     &nbsp;&nbsp;{exp.institution}
+                </h3>
+                <p className="text-gray-300 text-lg">
+                  {exp.position}
+                </p>
+              </div>
+
+              {/* Right: CGPA */}
+              <div className="mt-4 md:mt-0 md:w-1/4 text-center md:text-right">
+                <div className="inline-block">
+                  <p className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">Duration</p>
+                  <p className="text-gray-300 text-lg">
+                    {exp.duration}   &nbsp;&nbsp;
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    
+
                 {/* <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
                     <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md"
                         style={{
