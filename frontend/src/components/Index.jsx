@@ -760,9 +760,21 @@ function Index() {
       <br />
       
       {/* Certifications and Training Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-        <img src="/assets/images/certificate-1.png" className='w-full max-w-[400px] mx-auto rounded-md hover:scale-105 transition-all duration-300' alt="Certificate 1" />
-        
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginTop: '32px' }}>
+        <img
+          src="/assets/images/certificate-1.png"
+          style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
+          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
+          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+          alt="Certificate 1"
+        />
+        <img
+          src="/assets/images/certificate-2.png"
+          style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
+          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
+          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+          alt="Certificate 2"
+        />
       </div>
       
     </section>
