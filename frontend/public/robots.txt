@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://foysalahamed.vercel.app/sitemap.xml

@@ -15,7 +15,7 @@ const slides = [
     label: 'Problem Solver',
   },
   {
-    img: '/assets/images/foysal-website-hero.png',
+    img: '/assets/images/bac-3.png',
     label: 'Creative Coder',
   },
   {
