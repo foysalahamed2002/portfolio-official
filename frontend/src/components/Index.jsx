@@ -203,25 +203,25 @@ function Index() {
                         My Recent Works
                     </h2>
 
-                    {/* Park Happily */}
+                    {/* Berry Parking */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-8 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="h-[1px] left-1/4 right-1/2 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#459bd5] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hidden sm:block"
                             style={{ background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))", borderColor: "rgb(112, 33, 186)" }}
                         />
-                        <a href="https://park-dev.safeenforce.com/" className="flex w-full relative justify-center sm:justify-start">
+                        <a href="https://berryparking.com/" className="flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/safeParkingImg.png" alt="Park Happily" />
+                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/berryparking.png" alt="Berry Parking" />
                                 </div>
                             </div>
                         </a>
                         <div className="w-full">
-                            <h3 className="text-[#ffff] font-bold text-2xl md:text-4xl">Park Happily</h3>
-                            <span className="text-[#459bd5] text-base md:text-lg">(UK Smart Space Inventory & Booking System)</span>
+                            <h3 className="text-[#ffff] font-bold text-2xl md:text-4xl">Berry Parking</h3>
+                            <span className="text-[#ffff] text-base md:text-lg">(UK Smart Parking Space Inventory & Booking System)</span>
                             <br />
-                            <Link to="https://parkhappily.com/" target="_blank">
+                            <Link to="https://berryparking.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#ffe578] text-black px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
                                     live link
                                     <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -230,9 +230,9 @@ function Index() {
                                 </span>
                             </Link>
                             <br />
-                            <p className="project-description mt-2">Park happily is a UK-based, multi-role platform designed to efficiently connect drivers seeking parking with individuals and businesses who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.</p>
+                            <p className="project-description mt-2">Berry Parking is a UK-based, multi-role platform designed to efficiently connect drivers seeking parking with individuals and businesses who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.</p>
                             <ul className="flex flex-wrap gap-2 mt-2">
-                                {['#Laravel', '#Nextjs', '#mySql', '#blade', '#tailwindCss', '#javascript', '#restApi'].map(t => (
+                                {['#Nextjs', '#TypeScript', '#MySql', '#RestApi', '#Docker', '#Jenkins', '#AmazonWebServices'].map(t => (
                                     <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
                                 ))}
                             </ul>
@@ -256,7 +256,7 @@ function Index() {
                             <br />
                             <p className="project-description mt-2">MuslimHall is a social media platform that allows users to create posts, participate in contests, and publish blogs, focusing on community engagement and interactive user experience.</p>
                             <ul className="flex flex-wrap gap-2 mt-2">
-                                {['#laravel', '#react.js', '#inertia.js', '#mysql', '#tailwindCss', '#aws', '#javascript'].map(t => (
+                                {['#Laravel', '#React.js', '#Inertia.js', '#MySQL', '#TailwindCSS', '#Docker', '#AmazonWebServices'].map(t => (
                                     <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
                                 ))}
                             </ul>
@@ -305,13 +305,14 @@ function Index() {
                         </div>
                     </div>
 
-                    {/* Company Management System */}
+                    {/* Total Biz Pos */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="order-2 sm:order-1 w-full">
-                            <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">Company Management System</h3>
-                            <span className="text-[#47afa1] text-base md:text-lg">(A Company Management System)</span>
+                            <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">Total Biz Pos</h3>
+                            <span className="text-[#47afa1] text-base md:text-lg">(Total biz pos is a point-of-sale (POS) and inventory management system built for businesses in Bangladesh, 
+                                )</span>
                             <br />
-                            <Link to="http://103.158.159.202:9111/" target="_blank">
+                            <Link to="https://totalbizpos.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
                                     Live link
                                     <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -320,20 +321,20 @@ function Index() {
                                 </span>
                             </Link>
                             <br />
-                            <p className="project-description mt-2">A web-based system designed to manage company members/partners, share prices, project income, and expense distribution efficiently.</p>
+                            <p className="project-description mt-2">Total Biz POS is a point-of-sale (POS) and inventory management system built for businesses in Bangladesh, featuring Bangla support, VAT-ready reporting, mobile banking counter integration, and local courier workflows. You can test the system directly using the Total Biz POS Demo.Supported Business Types: Retail, E-commerce, Food & Beverage</p>
                             <ul className="flex flex-wrap gap-2 mt-2">
-                                {['#react.js', '#laravel', '#mysql', '#bootstrap', '#css', '#javascript'].map(t => (
+                                {['#Laravel', '#Inertia.js', '#MySQL', '#AmazonWebServices', '#Docker', '#AlpineJs'].map(t => (
                                     <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
                                 ))}
                             </ul>
                         </div>
                         <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hidden sm:block" />
-                        <a href="http://103.158.159.202:9111/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+                        <a href="https://totalbizpos.com/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/cms.png" alt="CMS" />
+                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/totalbizpos.png" alt="Total Biz POS" />
                                 </div>
                             </div>
                         </a>

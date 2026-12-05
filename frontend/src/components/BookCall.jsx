@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import Navbar from './Navbar';
-import aboutImg from '../../public/assets/images/bac-3.png';
+
+const aboutImg = '/assets/images/bac-3.png';
 
 function BookCall() {
   const currentYear = new Date().getFullYear();
