@@ -280,7 +280,7 @@ function Index() {
                         <a href="https://github.com/Foysals/E-Commerce-single-vendor" className="flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group hover:scale-105 ease-in-out sm:mr-auto duration-200">
                                 <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                <img className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/ecom-2.gif" alt="E-Bazar" />
+                                <img className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/ecom-5.gif" alt="E-Bazar" />
                             </div>
                         </a>
                         <div className="w-full">
