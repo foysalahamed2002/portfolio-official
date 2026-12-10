@@ -1,9 +1,7 @@
-import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 
 function Index() {
-    const [hover, setHover] = useState(false);
     const currentYear = new Date().getFullYear();
 
     const experiences = [
@@ -19,14 +17,6 @@ function Index() {
         },
     ];
 
-    const education = [
-        {
-            institution: "National Institute of Technology",
-            position: "Computer Science and Engineering",
-            duration: "January 2021 - December 2025",
-        },
-    ];
-
     return (
         <div>
             <div>
@@ -34,10 +24,14 @@ function Index() {
                     {/* Hero Background Image */}
                     <div className="absolute inset-0 z-0">
                         <img
-                            src="/assets/images/foysal-website-hero.png"
+                            src="/assets/images/foysal-website-hero.jpg"
                             alt="Hero Background"
                             className="w-full h-full object-cover object-center"
                             style={{ filter: 'grayscale(30%)' }}
+                            fetchPriority="high"
+                            decoding="async"
+                            width="1472"
+                            height="704"
                         />
                         <div
                             className="absolute inset-0"
@@ -48,8 +42,6 @@ function Index() {
                     </div>
 
                     <Navbar />
-
-                    <div className="absolute inset-0 hidden md:block" id="wrapper-canvas" />
 
                     <div className="flex items-center flex-1 relative z-10 w-full" style={{ paddingTop: '250px' }}>
                         <div className="w-full px-4 max-w-screen-xl mx-auto">
@@ -213,7 +205,7 @@ function Index() {
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/berryparking.png" alt="Berry Parking" />
+                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/berryparking.png" alt="Berry Parking" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </a>
@@ -267,7 +259,7 @@ function Index() {
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/muslim-hall-1.png" alt="Muslim Hall" />
+                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/muslim-hall-1.png" alt="Muslim Hall" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </a>
@@ -280,7 +272,7 @@ function Index() {
                         <a href="https://github.com/Foysals/E-Commerce-single-vendor" className="flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group hover:scale-105 ease-in-out sm:mr-auto duration-200">
                                 <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                <img className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/ecom-2.gif" alt="E-Bazar" />
+                                <img className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/ecom-2.jpg" alt="E-Bazar" loading="lazy" decoding="async" />
                             </div>
                         </a>
                         <div className="w-full">
@@ -334,7 +326,7 @@ function Index() {
                             <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
                                 <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/totalbizpos.png" alt="Total Biz POS" />
+                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/totalbizpos.png" alt="Total Biz POS" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </a>
@@ -374,10 +366,10 @@ function Index() {
                         Certifications and Training
                     </h2>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginTop: '32px' }}>
-                        <img src="/assets/images/certificate-1.png" style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
+                        <img src="/assets/images/certificate-1.png" loading="lazy" decoding="async" style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
                             onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
                             onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} alt="Certificate 1" />
-                        <img src="/assets/images/certificate-2.png" style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
+                        <img src="/assets/images/certificate-2.png" loading="lazy" decoding="async" style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
                             onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
                             onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} alt="Certificate 2" />
                     </div>
