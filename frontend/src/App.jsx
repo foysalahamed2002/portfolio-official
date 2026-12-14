@@ -4,11 +4,13 @@ import './Font.css';
 import './Output.css';
 import { lazy, Suspense } from 'react';
 import Index from './components/Index.jsx';
+import Footer from './components/Footer.jsx';
 
 import { BrowserRouter, Routes, Route } from "react-router";
 
 const About = lazy(() => import('./components/About.jsx'));
 const BookCall = lazy(() => import('./components/BookCall.jsx'));
+const Uses = lazy(() => import('./components/Uses.jsx'));
 
 function App() {
   return (
@@ -18,8 +20,10 @@ function App() {
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/book-call" element={<BookCall />} />
+          <Route path="/uses" element={<Uses />} />
         </Routes>
       </Suspense>
+      <Footer />
     </BrowserRouter>
   )
 }
