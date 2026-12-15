@@ -313,6 +313,7 @@ function Index() {
                             <h3 className="text-[#fc815c] font-bold text-2xl md:text-4xl">Zencore</h3>
                             <span className="text-[#fc815c] text-base md:text-lg">(A Ecommerce Platform)</span>
                             <br />
+                            <br />
                             <Link to="https://zencore.ekramahmed.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#fc815c] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
                                     Live Link

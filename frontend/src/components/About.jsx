@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
-import { SiMongodb, SiMysql, SiExpress, SiReact, SiWordpress, SiPhp, SiJavascript, SiNextdotjs } from "react-icons/si";
+import { SiMongodb, SiMysql, SiExpress, SiReact, SiPhp, SiJavascript, SiNextdotjs,SiNestjs,SiClaude   } from "react-icons/si";
 import { FaFlutter } from "react-icons/fa6";
-import { FaLaravel, FaGithub } from "react-icons/fa";
+import { FaLaravel, FaGithub,FaDatabase  } from "react-icons/fa";
+import { AiFillOpenAI } from "react-icons/ai";
+
+
 
 const slides = [
   {
-    img: '/assets/images/foysal-website-hero.png',
+    img: '/assets/images/foysal-website-hero.jpg',
     label: 'Full Stack Developer',
   },
   {
@@ -26,16 +29,21 @@ const slides = [
 
 const skills = [
   { icon: <FaLaravel />, color: '#ff0000', name: 'Laravel' },
-  { icon: <SiPhp />, color: '#484C89', name: 'PHP' },
-  { icon: <SiExpress />, color: '#FFFFFF', name: 'Express.JS' },
   { icon: <SiNextdotjs />, color: '#FFFFFF', name: 'Next.JS' },
-  { icon: <FaFlutter />, color: '#31b7f6', name: 'Flutter' },
-  { icon: <SiMongodb />, color: '#47A248', name: 'MongoDB' },
-  { icon: <SiMysql />, color: '#ed6002', name: 'MySQL' },
-  { icon: <SiJavascript />, color: '#fff200', name: 'JavaScript' },
+  { icon: <SiNestjs />, color: '#FFFFFF', name: 'Nest.JS' },
   { icon: <SiReact />, color: '#61DAFB', name: 'React.JS' },
-  { icon: <SiWordpress />, color: '#fff', name: 'WordPress' },
+  { icon: <SiReact />, color: '#61DAFB', name: 'Inertia.JS' },
+  { icon: <SiPhp />, color: '#484C89', name: 'PHP' },
+  { icon: <SiJavascript />, color: '#fff200', name: 'JavaScript' },
+  { icon: <SiExpress />, color: '#FFFFFF', name: 'Express.JS' },
+  { icon: <SiReact />, color: '#31b7f6', name: 'React Native' },
+  { icon: <SiMysql />, color: '#ed6002', name: 'MySQL' },
+  { icon: <FaDatabase  />, color: '#005825', name: 'Superbase' },
   { icon: <FaGithub />, color: '#fff', name: 'GitHub' },
+  { icon: <AiFillOpenAI />, color: '#fff', name: 'OpenAi' },
+  { icon: <SiClaude/>, color: 'rgb(217, 119, 87)', name: 'Claude' },
+  { icon: <SiClaude  />, color: '#fff', name: 'Open Code ' },
+
 ];
 
 function About() {
@@ -131,12 +139,12 @@ function About() {
               {/* Social links */}
               <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
                 {[
-                  { href: 'https://www.linkedin.com/in/foysal-ahamed-8015a4275/', icon: (
+                  { href: 'https://www.linkedin.com/in/foysalahamed2002', icon: (
                     <svg style={{ width: '22px', height: '22px' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
                       <path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/>
                     </svg>
                   )},
-                  { href: 'https://github.com/Foysals/Foysals', icon: (
+                  { href: 'https://github.com/foysalahamed2002/', icon: (
                     <svg style={{ width: '22px', height: '22px' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                       <path fillRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.52 9.52 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.85v2.75c0 .27.16.58.67.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10Z" clipRule="evenodd" />
                     </svg>
