@@ -261,9 +261,9 @@ function Navbar() {
             {/* Divider */}
             <div style={{ width: '1px', height: '18px', background: 'rgba(255,255,255,0.08)', margin: '0 3px' }} />
 
-            {/* Book a Call */}
+            {/* Contact */}
             <Link
-              to="/book-call"
+              to="/contact"
               style={{
                 padding: '8px 18px', borderRadius: '999px',
                 fontSize: '14px', fontWeight: '600',
@@ -280,7 +280,7 @@ function Navbar() {
                 e.currentTarget.style.transform = 'scale(1)';
               }}
             >
-              Book a Call
+              Let&apos;s talk
             </Link>
           </div>
         </nav>
@@ -394,9 +394,9 @@ function Navbar() {
               {/* Divider */}
               <div style={{ height: '1px', background: '#1e1e1e', margin: '8px 4px' }} />
 
-              {/* Book a Call */}
+              {/* Contact */}
               <Link
-                to="/book-call"
+                to="/contact"
                 style={{
                   display: 'block', textAlign: 'center',
                   padding: '10px', borderRadius: '10px',
@@ -407,7 +407,7 @@ function Navbar() {
                 onMouseEnter={(e) => e.currentTarget.style.opacity = '0.85'}
                 onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
               >
-                Book a Call
+                Let&apos;s talk
               </Link>
             </div>
           )}

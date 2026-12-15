@@ -40,7 +40,8 @@ function Footer() {
           <nav className="site-footer-column" aria-label="About">
             <h2>About</h2>
             <Link to="/about">About Me</Link>
-            <Link to="/book-call">Contact</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/book-call">Book a Call</Link>
           </nav>
 
           <div className="site-footer-column">

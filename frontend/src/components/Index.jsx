@@ -69,7 +69,7 @@ function Index() {
                             <div className="hero-profile-main">
                                 <div className="hero-profile-avatar">
                                     <img
-                                        src="/assets/images/foysal-website-hero.jpg"
+                                        src="/assets/images/foysal.png"
                                         alt="Foysal Ahamed"
                                         loading="eager"
                                         decoding="async"
@@ -106,7 +106,7 @@ function Index() {
                                             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                                             <circle cx="12" cy="10" r="2.5" />
                                         </svg>
-                                        Dhaka, Bangladesh
+                                        Chittagong, Bangladesh
                                     </span>
                                 </div>
                                 <div className="hero-profile-skills" aria-label="Technologies">
