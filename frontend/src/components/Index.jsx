@@ -41,10 +41,10 @@ function Index() {
     return (
         <div>
             <div>
-                <section className="flex flex-col justify-between h-screen relative overflow-hidden">
+                <section className="hero-profile-section">
                     {/* Hero Background Image */}
                     <div className="absolute inset-0 z-0">
-                        <img
+                        {/* <img
                             src="/assets/images/foysal-website-hero.jpg"
                             alt="Hero Background"
                             className="w-full h-full object-cover object-center"
@@ -53,7 +53,7 @@ function Index() {
                             decoding="async"
                             width="1472"
                             height="704"
-                        />
+                        /> */}
                         <div
                             className="absolute inset-0"
                             style={{
@@ -64,15 +64,56 @@ function Index() {
 
                     <Navbar />
 
-                    <div className="flex items-center flex-1 relative z-10 w-full" style={{ paddingTop: '250px' }}>
-                        <div className="w-full px-4 max-w-screen-xl mx-auto">
-                            <div className="relative ml-4 sm:ml-12 md:ml-12">
-                                <h1 className="pointer-events-none text-left title text-4xl md:text-[64px] font-['Spartan'] text-white">
+                    <div className="hero-profile-content">
+                        <div className="hero-profile-inner">
+                            <div className="hero-profile-main">
+                                <div className="hero-profile-avatar">
+                                    <img
+                                        src="/assets/images/foysal-website-hero.jpg"
+                                        alt="Foysal Ahamed"
+                                        loading="eager"
+                                        decoding="async"
+                                        width="144"
+                                        height="144"
+                                    />
+                                </div>
+                                <h1 className="hero-profile-name">
                                     Foysal Ahamed
+                                    <span className="hero-profile-verified" aria-label="Verified profile">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 2.5 14.5 4l3-.2 1.2 2.7 2.5 1.7-.7 2.9.7 2.9-2.5 1.7-1.2 2.7-3-.2-2.5 1.5-2.5-1.5-3 .2-1.2-2.7-2.5-1.7.7-2.9-.7-2.9 2.5-1.7 1.2-2.7 3 .2L12 2.5Z" />
+                                            <path d="m8.5 12.2 2.2 2.1 4.8-4.9" />
+                                        </svg>
+                                    </span>
                                 </h1>
-                                <p className="pointer-events-none text-left my-4 md:my-8 text-white text-lg tracking-widest uppercase font-bold">
-                                    SOFTWARE DEVELOPER
+                                <p className="hero-profile-tagline">
+                                    Software engineer crafting thoughtful digital experiences.
                                 </p>
+                                <div className="hero-profile-status">
+                                    <span className="hero-profile-status-dot" />
+                                    Open to new conversations
+                                </div>
+                                <div className="hero-profile-meta">
+                                    <span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="3" y="7" width="18" height="14" rx="2" />
+                                            <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
+                                        </svg>
+                                        Junior Software Engineer <span className="hero-profile-muted">at</span> Wiki Tech Bd
+                                    </span>
+                                    <span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                                            <circle cx="12" cy="10" r="2.5" />
+                                        </svg>
+                                        Dhaka, Bangladesh
+                                    </span>
+                                </div>
+                                <div className="hero-profile-skills" aria-label="Technologies">
+                                    {['Laravel', 'PHP', 'JavaScript', 'React', 'Inertia.js', 'MySQL', 'Next.js', 'Tailwind CSS'].map((skill) => (
+                                        <span className="hero-profile-skill" key={skill}>{skill}</span>
+                                    ))}
+                                </div>
                                 {/* <div className="flex justify-start items-center">
                                     <ul className="flex space-x-4 text-[#b0b2c3]">
                                         <li>
@@ -105,7 +146,7 @@ function Index() {
                                         </li>
                                     </ul>
                                 </div> */}
-                                <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+                                <div className="hero-profile-socials">
                                     {[
                                         {
                                             href: 'https://www.linkedin.com/in/foysalahamed2002', icon: (
@@ -151,32 +192,12 @@ function Index() {
                                         </a>
                                     ))}
                                 </div>
-                                <br />
-                                {/* book a call btn */}
-                                <div className="flex justify-start items-center mt-4">
-                                    <Link to="/book-call" className="relative z-10">
-                                        <button
-                                            className="py-2 px-5 rounded font-extrabold relative hover:scale-110 ease-in-out duration-100 group"
-                                            style={{
-                                                background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))",
-                                            }}
-                                        >
-                                            Book a Call
-                                            <svg
-                                                version="1.1"
-                                                x="0px" y="0px"
-                                                width={44} height={44}
-                                                viewBox="0 0 100 100"
-                                                className="absolute top-1/2 -translate-y-1/2 -right-7 group-hover:-right-8 ease-in-out duration-100"
-                                            >
-                                                <g transform="translate(0,-952.36218)">
-                                                    <path
-                                                        d="m 88.999835,1002.3621 c 0,-0.4628 -0.2799,-1.0773 -0.5639,-1.3755 l -15.9997,-17.00026 c -0.747,-0.7723 -1.9572,-0.8618 -2.8281,-0.078 -0.7786,0.7007 -0.798,2.0673 -0.078,2.8282 l 12.8435,13.62516 -69.37347,0 c -1.1046,0 -2,0.8954 -2,2 0,1.1046 0.8954,2.0001 2,2.0001 l 69.37347,0 -12.8435,13.6252 c -0.7199,0.7608 -0.6688,2.0938 0.078,2.8281 0.7885,0.7752 2.0925,0.7062 2.8281,-0.078 l 15.9997,-17.0002 c 0.4701,-0.4611 0.556,-0.9052 0.5639,-1.3748 z"
-                                                        fill="#fff" fillOpacity={1} stroke="white" strokeWidth={2}
-                                                    />
-                                                </g>
-                                            </svg>
-                                        </button>
+                                <div className="hero-profile-cta">
+                                    <Link to="/book-call" className="hero-profile-button">
+                                        Book a Call
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M5 12h14M13 6l6 6-6 6" />
+                                        </svg>
                                     </Link>
                                 </div>
                             </div>
@@ -184,26 +205,9 @@ function Index() {
                     </div>
 
                     {/* Scroll down button */}
-                    <div className="relative self-center z-10 after:content-[''] after:absolute after:w-[2px] after:h-5 after:bg-[#444] after:left-1/2 after:-translate-x-1/2 after:top-[100px]">
-                        <a href="#work">
-                            <button
-                                className="py-2 px-5 rounded font-extrabold relative hover:scale-110 ease-in-out duration-100 group mb-20"
-                                style={{ background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))" }}
-                            >
-                                Recent Works
-                                <svg
-                                    version="1.1" x="0px" y="0px"
-                                    width={44} height={44} viewBox="0 0 100 100"
-                                    className="absolute rotate-90 left-1/2 -translate-x-1/2 top-11 group-hover:top-12 ease-in-out duration-100"
-                                >
-                                    <g transform="translate(0,-952.36218)">
-                                        <path
-                                            d="m 88.999835,1002.3621 c 0,-0.4628 -0.2799,-1.0773 -0.5639,-1.3755 l -15.9997,-17.00026 c -0.747,-0.7723 -1.9572,-0.8618 -2.8281,-0.078 -0.7786,0.7007 -0.798,2.0673 -0.078,2.8282 l 12.8435,13.62516 -69.37347,0 c -1.1046,0 -2,0.8954 -2,2 0,1.1046 0.8954,2.0001 2,2.0001 l 69.37347,0 -12.8435,13.6252 c -0.7199,0.7608 -0.6688,2.0938 0.078,2.8281 0.7885,0.7752 2.0925,0.7062 2.8281,-0.078 l 15.9997,-17.0002 c 0.4701,-0.4611 0.556,-0.9052 0.5639,-1.3748 z"
-                                            fill="#fff" fillOpacity={1} stroke="white" strokeWidth={2}
-                                        />
-                                    </g>
-                                </svg>
-                            </button>
+                    <div className="hero-profile-scroll">
+                        <a className="hero-profile-button hero-profile-projects-button" href="#work">
+                            Recent Works
                         </a>
                     </div>
                 </section>
@@ -306,14 +310,13 @@ function Index() {
                         <a href="https://zencore.ekramahmed.com/" className="flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group hover:scale-105 ease-in-out sm:mr-auto duration-200">
                                 <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                <SkeletonImage className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/ecom-2.jpg" alt="E-Bazar" width={360} height={374} frameStyle={{ width: '200px', maxWidth: '100%', aspectRatio: '360 / 374' }} loading="lazy" decoding="async" onLoadingChange={loading => updateProjectImageLoading('eBazar', loading)} />
+                                <img className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/zencore.gif" alt="Zencore" />
                             </div>
                         </a>
                         <div className="w-full">
-                            <LoadingText loading={projectImagesLoading.eBazar} placeholder={<><SkeletonText className="skeleton-project-title" /><SkeletonText className="skeleton-project-subtitle" /></>}>
-                                <h3 className="text-[#fc815c] font-bold text-2xl md:text-4xl">E-Bazar</h3>
-                                <span className="text-[#fc815c] text-base md:text-lg">(A Ecommerce Platform)</span>
-                            </LoadingText>
+                            <h3 className="text-[#fc815c] font-bold text-2xl md:text-4xl">Zencore</h3>
+                            <span className="text-[#fc815c] text-base md:text-lg">(A Ecommerce Platform)</span>
+                            <br />
                             <br />
                             <Link to="https://zencore.ekramahmed.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#fc815c] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
@@ -324,16 +327,12 @@ function Index() {
                                 </span>
                             </Link>
                             <br />
-                            <LoadingText className="mt-2" loading={projectImagesLoading.eBazar} placeholder={<>{Array.from({ length: 3 }, (_, index) => <SkeletonText key={index} className="skeleton-project-description" />)}</>}>
-                                <p className="project-description">A complete e-commerce solution for buying and selling products online with a seamless user experience.</p>
-                            </LoadingText>
-                            <LoadingText className="mt-2" loading={projectImagesLoading.eBazar} placeholder={<div className="flex flex-wrap gap-2"><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /></div>}>
-                                <ul className="flex flex-wrap gap-2">
-                                    {['#laravel', '#javascript', '#jquery', '#ajax', '#mySql', '#bootstrap', '#css'].map(t => (
-                                        <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
-                                    ))}
-                                </ul>
-                            </LoadingText>
+                            <p className="project-description mt-2">A complete e-commerce solution for buying and selling products online with a seamless user experience.</p>
+                            <ul className="flex flex-wrap gap-2 mt-2">
+                                {['#Laravel', '#InertiaJS', '#React', '#MySql', '#Docker'].map(t => (
+                                    <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
+                                ))}
+                            </ul>
                         </div>
                     </div>
 
