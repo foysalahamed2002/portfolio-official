@@ -91,7 +91,7 @@ function Index() {
                                 </p>
                                 <div className="hero-profile-status">
                                     <span className="hero-profile-status-dot" />
-                                    Open to new conversations
+                                    <Link to="/contact ">Open to new conversations</Link>
                                 </div>
                                 <div className="hero-profile-meta">
                                     <span>
