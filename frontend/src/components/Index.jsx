@@ -299,11 +299,11 @@ function Index() {
                         </a>
                     </div>
 
-                    {/* E-Bazar */}
+                    {/* zencore */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="h-[1px] left-1/4 right-1/2 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#fc815c] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hidden sm:block" />
-                        <a href="https://github.com/Foysals/E-Commerce-single-vendor" className="flex w-full relative justify-center sm:justify-start">
+                        <a href="https://zencore.ekramahmed.com/" className="flex w-full relative justify-center sm:justify-start">
                             <div className="flex flex-col items-center relative group hover:scale-105 ease-in-out sm:mr-auto duration-200">
                                 <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
                                 <SkeletonImage className="relative max-w-[200px] z-10 w-full rounded-md" src="./assets/images/ecom-2.jpg" alt="E-Bazar" width={360} height={374} frameStyle={{ width: '200px', maxWidth: '100%', aspectRatio: '360 / 374' }} loading="lazy" decoding="async" onLoadingChange={loading => updateProjectImageLoading('eBazar', loading)} />
@@ -315,9 +315,9 @@ function Index() {
                                 <span className="text-[#fc815c] text-base md:text-lg">(A Ecommerce Platform)</span>
                             </LoadingText>
                             <br />
-                            <Link to="https://github.com/Foysals/E-Commerce-single-vendor" target="_blank">
+                            <Link to="https://zencore.ekramahmed.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#fc815c] px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
-                                    server side link
+                                    Live Link
                                     <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1={10} y1={14} x2={21} y2={3} />
                                     </svg>
