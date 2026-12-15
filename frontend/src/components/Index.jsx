@@ -1,18 +1,39 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
+import SkeletonImage, { LoadingText, SkeletonText } from './SkeletonImage';
 
 function Index() {
-    const currentYear = new Date().getFullYear();
+    const [projectImagesLoading, setProjectImagesLoading] = useState({
+        berryParking: true,
+        muslimHall: true,
+        eBazar: true,
+        totalBizPos: true,
+    });
+    const [experienceLoading, setExperienceLoading] = useState(true);
+
+    const updateProjectImageLoading = (project, loading) => {
+        setProjectImagesLoading((current) => (
+            current[project] === loading ? current : { ...current, [project]: loading }
+        ));
+    };
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => setExperienceLoading(false), 500);
+        return () => window.clearTimeout(timer);
+    }, []);
 
     const experiences = [
         {
             institution: "Wiki Tech Bd",
             position: "Junior Software Engineer",
+            timeline: "Fulltime",
             duration: "January 2026 - Present",
         },
         {
             institution: "Moulik Solutions",
-            position: "Junior Web Developer",
+            position: "Junior Full Stack Developer",
+            timeline: "Fulltime",
             duration: "January 2025 - December 2025",
         },
     ];
@@ -87,14 +108,14 @@ function Index() {
                                 <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
                                     {[
                                         {
-                                            href: 'https://www.linkedin.com/in/foysal-ahamed-8015a4275/', icon: (
+                                            href: 'https://www.linkedin.com/in/foysalahamed2002', icon: (
                                                 <svg style={{ width: '22px', height: '22px' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
                                                     <path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
                                                 </svg>
                                             )
                                         },
                                         {
-                                            href: 'https://github.com/Foysals/Foysals', icon: (
+                                            href: 'https://github.com/foysalahamed2002/', icon: (
                                                 <svg style={{ width: '22px', height: '22px' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                                                     <path fillRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.52 9.52 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.85v2.75c0 .27.16.58.67.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10Z" clipRule="evenodd" />
                                                 </svg>
@@ -131,15 +152,16 @@ function Index() {
                                     ))}
                                 </div>
                                 <br />
+                                {/* book a call btn */}
                                 <div className="flex justify-start items-center mt-4">
-                                    <Link to="/about">
+                                    <Link to="/book-call" className="relative z-10">
                                         <button
                                             className="py-2 px-5 rounded font-extrabold relative hover:scale-110 ease-in-out duration-100 group"
                                             style={{
                                                 background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))",
                                             }}
                                         >
-                                            About Me
+                                            Book a Call
                                             <svg
                                                 version="1.1"
                                                 x="0px" y="0px"
@@ -187,7 +209,7 @@ function Index() {
                 </section>
 
                 {/* ===== PROJECTS SECTION ===== */}
-                <section className="max-w-screen-xl mx-auto px-4 relative pb-8 sm:pb-16" id='work'>
+                <section className="max-w-screen-xl mx-auto px-4 relative pb-8 sm:pb-16" id="work">
                     <h2
                         className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center sm:border-b-2"
                         style={{ color: "white", borderColor: "rgb(112, 33, 186)" }}
@@ -202,16 +224,18 @@ function Index() {
                             style={{ background: "linear-gradient(to left,rgb(43, 13, 57),rgb(112, 33, 186))", borderColor: "rgb(112, 33, 186)" }}
                         />
                         <a href="https://berryparking.com/" className="flex w-full relative justify-center sm:justify-start">
-                            <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
-                                <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
+                            <div className="flex w-full flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+                                <div className="relative w-full max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/berryparking.png" alt="Berry Parking" loading="lazy" decoding="async" />
+                                    <SkeletonImage className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/berryparking.png" alt="Berry Parking" width={1920} height={1080} frameStyle={{ maxWidth: '450px', aspectRatio: '16 / 9' }} loading="lazy" decoding="async" onLoadingChange={loading => updateProjectImageLoading('berryParking', loading)} />
                                 </div>
                             </div>
                         </a>
                         <div className="w-full">
-                            <h3 className="text-[#ffff] font-bold text-2xl md:text-4xl">Berry Parking</h3>
-                            <span className="text-[#ffff] text-base md:text-lg">(UK Smart Parking Space Inventory & Booking System)</span>
+                            <LoadingText loading={projectImagesLoading.berryParking} placeholder={<><SkeletonText className="skeleton-project-title" /><SkeletonText className="skeleton-project-subtitle" /></>}>
+                                <h3 className="text-[#ffff] font-bold text-2xl md:text-4xl">Berry Parking</h3>
+                                <span className="text-[#ffff] text-base md:text-lg">(UK Smart Parking Space Inventory & Booking System)</span>
+                            </LoadingText>
                             <br />
                             <Link to="https://berryparking.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#ffe578] text-black px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
@@ -222,20 +246,26 @@ function Index() {
                                 </span>
                             </Link>
                             <br />
-                            <p className="project-description mt-2">Berry Parking is a UK-based, multi-role platform designed to efficiently connect drivers seeking parking with individuals and businesses who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.</p>
-                            <ul className="flex flex-wrap gap-2 mt-2">
-                                {['#Nextjs', '#TypeScript', '#MySql', '#RestApi', '#Docker', '#Jenkins', '#AmazonWebServices'].map(t => (
-                                    <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
-                                ))}
-                            </ul>
+                            <LoadingText className="mt-2" loading={projectImagesLoading.berryParking} placeholder={<>{Array.from({ length: 4 }, (_, index) => <SkeletonText key={index} className="skeleton-project-description" />)}</>}>
+                                <p className="project-description">Berry Parking is a UK-based, multi-role platform designed to efficiently connect drivers seeking parking with individuals and businesses who have available private parking spaces. The platform operates a SaaS/commission-based business model with three core user roles.</p>
+                            </LoadingText>
+                            <LoadingText className="mt-2" loading={projectImagesLoading.berryParking} placeholder={<div className="flex flex-wrap gap-2"><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /></div>}>
+                                <ul className="flex flex-wrap gap-2">
+                                    {['#Nextjs', '#TypeScript', '#MySql', '#RestApi', '#Docker', '#Jenkins', '#AmazonWebServices'].map(t => (
+                                        <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
+                                    ))}
+                                </ul>
+                            </LoadingText>
                         </div>
                     </div>
 
                     {/* Muslim Hall */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="order-2 sm:order-1 w-full">
-                            <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">Muslim Hall</h3>
-                            <span className="text-[#47afa1] text-base md:text-lg">(A Social media platform)</span>
+                            <LoadingText loading={projectImagesLoading.muslimHall} placeholder={<><SkeletonText className="skeleton-project-title" /><SkeletonText className="skeleton-project-subtitle" /></>}>
+                                <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">Muslim Hall</h3>
+                                <span className="text-[#47afa1] text-base md:text-lg">(A Social media platform)</span>
+                            </LoadingText>
                             <br />
                             <Link to="https://muslimhall.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
@@ -246,20 +276,24 @@ function Index() {
                                 </span>
                             </Link>
                             <br />
-                            <p className="project-description mt-2">MuslimHall is a social media platform that allows users to create posts, participate in contests, and publish blogs, focusing on community engagement and interactive user experience.</p>
-                            <ul className="flex flex-wrap gap-2 mt-2">
-                                {['#Laravel', '#React.js', '#Inertia.js', '#MySQL', '#TailwindCSS', '#Docker', '#AmazonWebServices'].map(t => (
-                                    <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
-                                ))}
-                            </ul>
+                            <LoadingText className="mt-2" loading={projectImagesLoading.muslimHall} placeholder={<>{Array.from({ length: 3 }, (_, index) => <SkeletonText key={index} className="skeleton-project-description" />)}</>}>
+                                <p className="project-description">MuslimHall is a social media platform that allows users to create posts, participate in contests, and publish blogs, focusing on community engagement and interactive user experience.</p>
+                            </LoadingText>
+                            <LoadingText className="mt-2" loading={projectImagesLoading.muslimHall} placeholder={<div className="flex flex-wrap gap-2"><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /></div>}>
+                                <ul className="flex flex-wrap gap-2">
+                                    {['#Laravel', '#React.js', '#Inertia.js', '#MySQL', '#TailwindCSS', '#Docker', '#AmazonWebServices'].map(t => (
+                                        <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
+                                    ))}
+                                </ul>
+                            </LoadingText>
                         </div>
                         <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hidden sm:block" />
                         <a href="https://muslimhall.com/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
-                            <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
-                                <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
+                            <div className="flex w-full flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+                                <div className="relative w-full max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/muslim-hall-1.png" alt="Muslim Hall" loading="lazy" decoding="async" />
+                                    <SkeletonImage className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/muslim-hall-1.png" alt="Muslim Hall" width={610} height={409} frameStyle={{ maxWidth: '450px', aspectRatio: '610 / 409' }} loading="lazy" decoding="async" onLoadingChange={loading => updateProjectImageLoading('muslimHall', loading)} />
                                 </div>
                             </div>
                         </a>
@@ -300,9 +334,11 @@ function Index() {
                     {/* Total Biz Pos */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
                         <div className="order-2 sm:order-1 w-full">
-                            <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">Total Biz Pos</h3>
-                            <span className="text-[#47afa1] text-base md:text-lg">(Total biz pos is a point-of-sale (POS) and inventory management system built for businesses in Bangladesh, 
-                                )</span>
+                            <LoadingText loading={projectImagesLoading.totalBizPos} placeholder={<><SkeletonText className="skeleton-project-title" /><SkeletonText className="skeleton-project-subtitle" /></>}>
+                                <h3 className="text-[#47afa1] font-bold text-2xl md:text-4xl">Total Biz Pos</h3>
+                                <span className="text-[#47afa1] text-base md:text-lg">(Total biz pos is a point-of-sale (POS) and inventory management system built for businesses in Bangladesh,
+                                    )</span>
+                            </LoadingText>
                             <br />
                             <Link to="https://totalbizpos.com/" target="_blank">
                                 <span className="flex gap-1 bg-[#47afa1] text-white px-2 py-5 sm:absolute text-sm sm:text-base rounded w-max items-center">
@@ -313,20 +349,24 @@ function Index() {
                                 </span>
                             </Link>
                             <br />
-                            <p className="project-description mt-2">Total Biz POS is a point-of-sale (POS) and inventory management system built for businesses in Bangladesh, featuring Bangla support, VAT-ready reporting, mobile banking counter integration, and local courier workflows. You can test the system directly using the Total Biz POS Demo.Supported Business Types: Retail, E-commerce, Food & Beverage</p>
-                            <ul className="flex flex-wrap gap-2 mt-2">
-                                {['#Laravel', '#Inertia.js', '#MySQL', '#AmazonWebServices', '#Docker', '#AlpineJs'].map(t => (
-                                    <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
-                                ))}
-                            </ul>
+                            <LoadingText className="mt-2" loading={projectImagesLoading.totalBizPos} placeholder={<>{Array.from({ length: 5 }, (_, index) => <SkeletonText key={index} className="skeleton-project-description" />)}</>}>
+                                <p className="project-description">Total Biz POS is a point-of-sale (POS) and inventory management system built for businesses in Bangladesh, featuring Bangla support, VAT-ready reporting, mobile banking counter integration, and local courier workflows. You can test the system directly using the Total Biz POS Demo.Supported Business Types: Retail, E-commerce, Food & Beverage</p>
+                            </LoadingText>
+                            <LoadingText className="mt-2" loading={projectImagesLoading.totalBizPos} placeholder={<div className="flex flex-wrap gap-2"><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /><SkeletonText className="skeleton-project-tag" /></div>}>
+                                <ul className="flex flex-wrap gap-2">
+                                    {['#Laravel', '#Inertia.js', '#MySQL', '#AmazonWebServices', '#Docker', '#AlpineJs'].map(t => (
+                                        <li key={t} className="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">{t}</li>
+                                    ))}
+                                </ul>
+                            </LoadingText>
                         </div>
                         <div className="h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block" />
                         <div className="w-4 h-4 rounded-full border-[3px] border-[#47afa1] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hidden sm:block" />
                         <a href="https://totalbizpos.com/" className="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
-                            <div className="flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
-                                <div className="relative max-w-[500px] mx-auto flex items-center justify-center">
+                            <div className="flex w-full flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+                                <div className="relative w-full max-w-[500px] mx-auto flex items-center justify-center">
                                     <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to left, rgb(43, 13, 57), rgb(64, 10, 116))", filter: "blur(60px)", zIndex: 0 }} />
-                                    <img className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/totalbizpos.png" alt="Total Biz POS" loading="lazy" decoding="async" />
+                                    <SkeletonImage className="relative max-w-[450px] z-10 w-full rounded-md" src="./assets/images/totalbizpos.png" alt="Total Biz POS" width={1920} height={1080} frameStyle={{ maxWidth: '450px', aspectRatio: '16 / 9' }} loading="lazy" decoding="async" onLoadingChange={loading => updateProjectImageLoading('totalBizPos', loading)} />
                                 </div>
                             </div>
                         </a>
@@ -337,26 +377,45 @@ function Index() {
 
                 {/* ===== WORK EXPERIENCE ===== */}
                 <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
-                    <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center sm:border-2 rounded-md"
+                    <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max max-w-full mx-auto text-center sm:border-2 rounded-md"
                         style={{ color: "white", borderColor: "rgb(112, 33, 186)" }}>
                         Work Experiences
                     </h2>
-                    <div className="space-y-6 mt-8">
+                    <ol className="experience-tree mt-10" aria-label="Career timeline">
                         {experiences.map((exp, index) => (
-                            <div key={index} className="bg-[#0a0a1a] border-2 rounded-lg overflow-hidden hover:border-purple-500 transition-all duration-300"
-                                style={{ borderColor: "rgb(112, 33, 186)" }}>
-                                <div className="flex flex-col md:flex-row items-center justify-between p-6 md:p-8">
-                                    <div className="flex-1 md:px-8 text-center md:text-left">
-                                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-wide">{exp.institution}</h3>
-                                        <p className="text-gray-400 text-lg">{exp.position}</p>
+                            <li key={exp.institution} className={`experience-tree-item ${index % 2 === 0 ? 'is-left' : 'is-right'}`}>
+                                <span className="experience-tree-node" aria-hidden="true">
+                                    <span>{String(index + 1).padStart(2, '0')}</span>
+                                </span>
+                                <article
+                                    aria-busy={experienceLoading}
+                                    className="experience-tree-card"
+                                >
+                                    <div className="experience-tree-card-content">
+                                    <LoadingText
+                                        loading={experienceLoading}
+                                        className="skeleton-experience-copy-slot experience-tree-copy"
+                                        placeholder={<>
+                                            <SkeletonText className="skeleton-experience-company" />
+                                            <SkeletonText className="skeleton-experience-position" />
+                                        </>}
+                                    >
+                                        <p className="experience-tree-company">{exp.position}</p>
+                                        <h3 className="experience-tree-position">{exp.institution}</h3>
+                                        <p className="experience-tree-eyebrow">{exp.timeline}</p>
+                                    </LoadingText>
+                                    <LoadingText
+                                        loading={experienceLoading}
+                                        className="skeleton-experience-duration-slot experience-tree-duration"
+                                        placeholder={<SkeletonText className="skeleton-experience-duration" />}
+                                    >
+                                        <p className="experience-tree-date">{exp.duration}</p>
+                                    </LoadingText>
                                     </div>
-                                    <div className="mt-4 md:mt-0 md:w-1/4 text-center md:text-right">
-                                        <p className="text-gray-400 text-sm mb-1">{exp.duration}</p>
-                                    </div>
-                                </div>
-                            </div>
+                                </article>
+                            </li>
                         ))}
-                    </div>
+                    </ol>
                 </section>
 
                 {/* ===== CERTIFICATIONS ===== */}
@@ -366,17 +425,17 @@ function Index() {
                         Certifications and Training
                     </h2>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginTop: '32px' }}>
-                        <img src="/assets/images/certificate-1.png" loading="lazy" decoding="async" style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
+                        <SkeletonImage src="/assets/images/certificate-1.png" alt="Certificate 1" width={756} height={606} frameStyle={{ height: '260px', borderRadius: '8px' }} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
                             onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
-                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} alt="Certificate 1" />
-                        <img src="/assets/images/certificate-2.png" loading="lazy" decoding="async" style={{ width: '100%', height: '260px', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
+                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                        <SkeletonImage src="/assets/images/certificate-2.png" alt="Certificate 2" width={1448} height={1086} frameStyle={{ height: '260px', borderRadius: '8px' }} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '8px', transition: 'transform 0.3s' }}
                             onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
-                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} alt="Certificate 2" />
+                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
                     </div>
                 </section>
 
                 {/* ===== EDUCATION ===== */}
-                <section className="max-w-screen-xl mx-auto px-8 pb-12">
+                {/* <section className="max-w-screen-xl mx-auto px-8 pb-12">
                     <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center sm:border-2 rounded-md"
                         style={{ color: "white", borderColor: "rgb(112, 33, 186)" }}>
                         Education
@@ -428,35 +487,7 @@ function Index() {
                             </div>
                         ))}
                     </div> */}
-                </section>
-
-                {/* ===== FOOTER ===== */}
-                <footer className="flex flex-col items-center pb-10">
-                    <p className="text-xs text-gray-300">Foysal Ahamed © {currentYear}</p>
-                    <br />
-                    <ul className="mx-auto flex items-center justify-center gap-6 text-[#b0b2c3]">
-                        <li><Link to="https://github.com/Foysals/Foysals" target="_blank">
-                            <svg className="w-5 h-5 hover:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                                <path fillRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.52 9.52 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.85v2.75c0 .27.16.58.67.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10Z" clipRule="evenodd" />
-                            </svg>
-                        </Link></li>
-                        <li><a href="https://www.linkedin.com/in/foysal-ahamed-8015a4275/" target="_blank">
-                            <svg className="w-5 hover:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                                <path fill="currentColor" d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
-                            </svg>
-                        </a></li>
-                        <li><a href="https://x.com/foysalahamed365" target="_blank">
-                            <svg className="w-5 hover:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                                <path fill="currentColor" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
-                            </svg>
-                        </a></li>
-                        <li><a href="mailto:foysalahamed.dev@gmail.com" target="_blank">
-                            <svg className="w-5 hover:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                                <path fill="currentColor" d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
-                            </svg>
-                        </a></li>
-                    </ul>
-                </footer>
+                {/* </section> */}
             </div>
         </div>
     )
