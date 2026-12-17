@@ -1,9 +1,271 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+    SiAnthropic,
+    SiInertia,
+    SiJavascript,
+    SiLaravel,
+    SiLivewire,
+    SiOpenai,
+    SiPhp,
+    SiTailwindcss,
+    SiVuedotjs,
+} from 'react-icons/si';
 import Navbar from './Navbar';
 import SkeletonImage, { LoadingText, SkeletonText } from './SkeletonImage';
 
+const dhakaTimeFormatter = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'Asia/Dhaka',
+});
+
+const heroTools = [
+    { name: 'Claude', Icon: SiAnthropic, color: '#d97757' },
+    { name: 'OpenAI', Icon: SiOpenai, color: '#d8e6e0' },
+    { name: 'Antigravity', Icon: AntigravityIcon, color: '#63a7ff' },
+    { name: 'OpenCode', Icon: OpenCodeIcon, color: '#d7d9d8' },
+];
+
+const heroSkills = [
+    { name: 'Laravel', Icon: SiLaravel, color: '#ff4d3d' },
+    { name: 'PHP', Icon: SiPhp, color: '#9da9d1' },
+    { name: 'JavaScript', Icon: SiJavascript, color: '#f7df1e' },
+    { name: 'Livewire', Icon: SiLivewire, color: '#fb70a9' },
+    { name: 'Alpine.js', Icon: AlpineIcon, color: '#78c6d0' },
+    { name: 'Vue.js', Icon: SiVuedotjs, color: '#42b883' },
+    { name: 'Inertia', Icon: SiInertia, color: '#9553e9' },
+    { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#38bdf8' },
+];
+
+function AntigravityIcon() {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m12 3 8.5 16h-4L12 10l-4.5 9h-4L12 3Z" fill="currentColor" />
+            <path d="M8.2 15h7.6" stroke="#f6c453" strokeWidth="1.8" />
+        </svg>
+    );
+}
+
+function OpenCodeIcon() {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 5h14v14H5z" stroke="currentColor" strokeWidth="2.5" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+        </svg>
+    );
+}
+
+function AlpineIcon() {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m3 17 6.5-10L14 14l3-4 4 7H3Z" fill="currentColor" />
+            <path d="m9.5 7 3.2 4.7" stroke="#d8f5f2" strokeWidth="1.2" />
+        </svg>
+    );
+}
+
+function HeroGridBackground() {
+    const canvasRef = useRef(null);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        const section = canvas?.parentElement;
+        const context = canvas?.getContext('2d');
+        if (!canvas || !section || !context) return undefined;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const cells = [];
+        const pointer = {
+            x: 0,
+            y: 0,
+            targetX: 0,
+            targetY: 0,
+            strength: 0,
+            active: false,
+        };
+        let width = 0;
+        let height = 0;
+        let cellSize = 9;
+        let spacing = 17;
+        let pixelRatio = 1;
+        let frameId;
+        let lastFrameTime = 0;
+        let elapsed = 0;
+
+        const randomValue = (index) => {
+            const value = Math.sin(index * 127.1 + 311.7) * 43758.5453;
+            return value - Math.floor(value);
+        };
+
+        const resize = () => {
+            const bounds = section.getBoundingClientRect();
+            width = bounds.width;
+            height = bounds.height;
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+            cellSize = width < 640 ? 7 : 9;
+            spacing = cellSize + (width < 640 ? 7 : 8);
+
+            canvas.width = Math.round(width * pixelRatio);
+            canvas.height = Math.round(height * pixelRatio);
+            context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+            cells.length = 0;
+            const columns = Math.ceil(width / spacing);
+            const rows = Math.ceil(height / spacing);
+            const offsetX = (width - columns * spacing) / 2;
+            const offsetY = (height - rows * spacing) / 2;
+            let index = 0;
+
+            for (let row = 0; row <= rows; row += 1) {
+                for (let column = 0; column <= columns; column += 1) {
+                    const activity = randomValue(index);
+                    const level = activity > 0.88 ? 3 : activity > 0.65 ? 2 : activity > 0.36 ? 1 : 0;
+                    cells.push({
+                        x: offsetX + column * spacing,
+                        y: offsetY + row * spacing,
+                        level,
+                        phase: randomValue(index + 0.5) * Math.PI * 2,
+                    });
+                    index += 1;
+                }
+            }
+        };
+
+        const draw = (time = 0) => {
+            context.clearRect(0, 0, width, height);
+
+            if (pointer.strength > 0.01 && finePointer.matches && !reducedMotion.matches) {
+                const glow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 220);
+                glow.addColorStop(0, `rgba(139, 92, 246, ${0.1 * pointer.strength})`);
+                glow.addColorStop(0.45, `rgba(112, 33, 186, ${0.04 * pointer.strength})`);
+                glow.addColorStop(1, 'rgba(112, 33, 186, 0)');
+                context.fillStyle = glow;
+                context.fillRect(pointer.x - 220, pointer.y - 220, 440, 440);
+            }
+
+            const baseOpacities = [0.025, 0.045, 0.07, 0.12];
+            const colors = ['112, 65, 171', '130, 75, 201', '151, 92, 224', '177, 124, 245'];
+            const interactionEnabled = pointer.strength > 0.01 && finePointer.matches && !reducedMotion.matches;
+            const radius = 220;
+
+            cells.forEach((cell) => {
+                const ambient = reducedMotion.matches ? 1 : 1 + Math.sin(time * 0.0007 + cell.phase) * 0.025;
+                let intensity = 0;
+                let offsetX = 0;
+                let offsetY = 0;
+
+                if (interactionEnabled) {
+                    const dx = cell.x + cellSize / 2 - pointer.x;
+                    const dy = cell.y + cellSize / 2 - pointer.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < radius) {
+                        const proximity = 1 - distance / radius;
+                        const eased = proximity * proximity * (3 - 2 * proximity);
+                        const wave = 0.72 + 0.28 * Math.sin(distance * 0.045 - elapsed * 0.009);
+                        intensity = eased * wave * pointer.strength;
+                        const displacement = intensity * Math.sin(distance * 0.035 - elapsed * 0.006) * 1.4;
+                        offsetX = distance ? (dx / distance) * displacement : 0;
+                        offsetY = distance ? (dy / distance) * displacement : 0;
+                    }
+                }
+
+                const opacity = Math.min(0.68, baseOpacities[cell.level] * ambient + intensity * 0.34);
+                const size = cellSize * (1 + intensity * 0.13);
+                const inset = (size - cellSize) / 2;
+                const x = cell.x - inset + offsetX;
+                const y = cell.y - inset + offsetY;
+                const radiusCorner = Math.min(2.5, size * 0.24);
+
+                context.beginPath();
+                context.moveTo(x + radiusCorner, y);
+                context.arcTo(x + size, y, x + size, y + size, radiusCorner);
+                context.arcTo(x + size, y + size, x, y + size, radiusCorner);
+                context.arcTo(x, y + size, x, y, radiusCorner);
+                context.arcTo(x, y, x + size, y, radiusCorner);
+                context.closePath();
+                context.fillStyle = `rgba(${colors[cell.level]}, ${opacity})`;
+                context.shadowColor = intensity ? 'rgba(167, 112, 255, 0.48)' : 'transparent';
+                context.shadowBlur = intensity * 8;
+                context.fill();
+            });
+            context.shadowBlur = 0;
+        };
+
+        const animate = (time) => {
+            frameId = window.requestAnimationFrame(animate);
+            if (time - lastFrameTime < 33) return;
+            pointer.x += (pointer.targetX - pointer.x) * 0.2;
+            pointer.y += (pointer.targetY - pointer.y) * 0.2;
+            pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.16;
+            elapsed += time - lastFrameTime;
+            lastFrameTime = time;
+            draw(time);
+        };
+
+        const handlePointerMove = (event) => {
+            if (event.pointerType !== 'mouse' || !finePointer.matches || reducedMotion.matches) return;
+            const bounds = section.getBoundingClientRect();
+            pointer.targetX = event.clientX - bounds.left;
+            pointer.targetY = event.clientY - bounds.top;
+            if (!pointer.active) {
+                pointer.x = pointer.targetX;
+                pointer.y = pointer.targetY;
+            }
+            pointer.active = true;
+        };
+
+        const handlePointerLeave = () => {
+            pointer.active = false;
+        };
+
+        const handleResize = () => {
+            resize();
+            if (reducedMotion.matches) draw();
+        };
+
+        const handleMotionPreferenceChange = () => {
+            pointer.active = false;
+            pointer.strength = 0;
+            window.cancelAnimationFrame(frameId);
+            if (reducedMotion.matches) {
+                draw();
+            } else {
+                lastFrameTime = 0;
+                frameId = window.requestAnimationFrame(animate);
+            }
+        };
+
+        resize();
+        if (reducedMotion.matches) {
+            draw();
+        } else {
+            frameId = window.requestAnimationFrame(animate);
+        }
+
+        const resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(section);
+        section.addEventListener('pointermove', handlePointerMove, { passive: true });
+        section.addEventListener('pointerleave', handlePointerLeave);
+        window.addEventListener('resize', handleResize);
+        reducedMotion.addEventListener('change', handleMotionPreferenceChange);
+
+        return () => {
+            window.cancelAnimationFrame(frameId);
+            resizeObserver.disconnect();
+            section.removeEventListener('pointermove', handlePointerMove);
+            section.removeEventListener('pointerleave', handlePointerLeave);
+            window.removeEventListener('resize', handleResize);
+            reducedMotion.removeEventListener('change', handleMotionPreferenceChange);
+        };
+    }, []);
+
+    return <canvas ref={canvasRef} className="hero-profile-grid" aria-hidden="true" />;
+}
+
 function Index() {
+    const [dhakaTime, setDhakaTime] = useState(() => dhakaTimeFormatter.format(new Date()));
     const [projectImagesLoading, setProjectImagesLoading] = useState({
         berryParking: true,
         muslimHall: true,
@@ -21,6 +283,12 @@ function Index() {
     useEffect(() => {
         const timer = window.setTimeout(() => setExperienceLoading(false), 500);
         return () => window.clearTimeout(timer);
+    }, []);
+
+    useEffect(() => {
+        const updateDhakaTime = () => setDhakaTime(dhakaTimeFormatter.format(new Date()));
+        const interval = window.setInterval(updateDhakaTime, 10000);
+        return () => window.clearInterval(interval);
     }, []);
 
     const experiences = [
@@ -42,26 +310,7 @@ function Index() {
         <div>
             <div>
                 <section className="hero-profile-section">
-                    {/* Hero Background Image */}
-                    <div className="absolute inset-0 z-0">
-                        {/* <img
-                            src="/assets/images/foysal-website-hero.jpg"
-                            alt="Hero Background"
-                            className="w-full h-full object-cover object-center"
-                            style={{ filter: 'grayscale(30%)' }}
-                            fetchPriority="high"
-                            decoding="async"
-                            width="1472"
-                            height="704"
-                        /> */}
-                        <div
-                            className="absolute inset-0"
-                            style={{
-                                background: 'linear-gradient(to right, rgba(5,5,15,0.88) 0%, rgba(5,5,15,0.70) 50%, rgba(5,5,15,0.45) 100%)',
-                            }}
-                        />
-                    </div>
-
+                    <HeroGridBackground />
                     <Navbar />
 
                     <div className="hero-profile-content">
@@ -99,20 +348,42 @@ function Index() {
                                             <rect x="3" y="7" width="18" height="14" rx="2" />
                                             <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
                                         </svg>
-                                        Junior Software Engineer <span className="hero-profile-muted">at</span> Wiki Tech Bd
+                                        Junior Software Engineer <span className="hero-profile-muted">at</span>
+                                        <a
+                                            className="hero-profile-company"
+                                            href="https://wikitechbd.com/"
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            <img src="/assets/images/wiki-tech-bd-logo.jpg" alt="" width="24" height="24" />
+                                            Wiki Tech BD
+                                        </a>
                                     </span>
-                                    <span>
+                                    <span aria-label={`Dhaka, Bangladesh, local time ${dhakaTime}`}>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                                             <circle cx="12" cy="10" r="2.5" />
                                         </svg>
-                                        Chittagong, Bangladesh
+                                        Chittagong <span className="hero-profile-muted">·</span> {dhakaTime}
                                     </span>
                                 </div>
-                                <div className="hero-profile-skills" aria-label="Technologies">
-                                    {['Laravel', 'PHP', 'JavaScript', 'React', 'Inertia.js', 'MySQL', 'Next.js', 'Tailwind CSS'].map((skill) => (
-                                        <span className="hero-profile-skill" key={skill}>{skill}</span>
-                                    ))}
+                                <div className="hero-profile-toolsets">
+                                    <div className="hero-profile-skills" aria-label="Tools">
+                                        {heroTools.map(({ name, Icon, color }) => (
+                                            <span className="hero-profile-skill" key={name} style={{ '--skill-accent': color }}>
+                                                <Icon className="hero-profile-skill-icon" aria-hidden="true" />
+                                                {name}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <div className="hero-profile-skills" aria-label="Technologies">
+                                        {heroSkills.map(({ name, Icon, color }) => (
+                                            <span className="hero-profile-skill" key={name} style={{ '--skill-accent': color }}>
+                                                <Icon className="hero-profile-skill-icon" aria-hidden="true" />
+                                                {name}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
                                 {/* <div className="flex justify-start items-center">
                                     <ul className="flex space-x-4 text-[#b0b2c3]">
