@@ -436,7 +436,7 @@ h2 {
 .hero-profile-skill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding: 7px 13px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
@@ -569,7 +569,7 @@ h2 {
   }
 
   .hero-profile-skills {
-    gap: 7px;
+    gap: 6px;
   }
 
   .hero-profile-toolsets {

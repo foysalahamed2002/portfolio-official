@@ -1,16 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    SiAnthropic,
+    SiClaude,
+    SiAmazonwebservices,
+    SiDocker,
     SiInertia,
     SiJavascript,
     SiLaravel,
     SiLivewire,
+    SiNestjs,
+    SiNextdotjs,
     SiOpenai,
     SiPhp,
     SiTailwindcss,
     SiVuedotjs,
+    SiMysql
 } from 'react-icons/si';
+import { FaDatabase } from "react-icons/fa";
 import Navbar from './Navbar';
 import SkeletonImage, { LoadingText, SkeletonText } from './SkeletonImage';
 
@@ -21,40 +27,28 @@ const dhakaTimeFormatter = new Intl.DateTimeFormat('en-US', {
 });
 
 const heroTools = [
-    { name: 'Claude', Icon: SiAnthropic, color: '#d97757' },
+    { name: 'Claude', Icon: SiClaude, color: '#d97757' },
     { name: 'OpenAI', Icon: SiOpenai, color: '#d8e6e0' },
-    { name: 'Antigravity', Icon: AntigravityIcon, color: '#63a7ff' },
-    { name: 'OpenCode', Icon: OpenCodeIcon, color: '#d7d9d8' },
+    { name: 'Antigravity', iconSrc: '/assets/icons/antigravity.svg', color: '#63a7ff' },
+    { name: 'OpenCode', iconSrc: '/assets/icons/opencode.svg', color: '#d7d9d8' },
 ];
 
 const heroSkills = [
     { name: 'Laravel', Icon: SiLaravel, color: '#ff4d3d' },
+    { name: 'Next.js', Icon: SiNextdotjs, color: '#f4f4f5' },
+    { name: 'Nest.js', Icon: SiNestjs, color: '#ea2845' },
+    { name: 'Inertia', Icon: SiInertia, color: '#9553e9' },
     { name: 'PHP', Icon: SiPhp, color: '#9da9d1' },
     { name: 'JavaScript', Icon: SiJavascript, color: '#f7df1e' },
-    { name: 'Livewire', Icon: SiLivewire, color: '#fb70a9' },
-    { name: 'Alpine.js', Icon: AlpineIcon, color: '#78c6d0' },
-    { name: 'Vue.js', Icon: SiVuedotjs, color: '#42b883' },
-    { name: 'Inertia', Icon: SiInertia, color: '#9553e9' },
-    { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#38bdf8' },
+    { name: 'Docker', Icon: SiDocker, color: '#2496ed' },
+    { name: 'AWS', Icon: SiAmazonwebservices, color: '#ff9900' },
+    { name: 'MySQL', Icon: SiMysql, color: '#ed6002' },
+    { name: 'Superbase', Icon: FaDatabase, color: '#005825' },
+    // { name: 'Livewire', Icon: SiLivewire, color: '#fb70a9' },
+    // { name: 'Alpine.js', Icon: AlpineIcon, color: '#78c6d0' },
+    // { name: 'Vue.js', Icon: SiVuedotjs, color: '#42b883' },
+    // { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#38bdf8' },
 ];
-
-function AntigravityIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="m12 3 8.5 16h-4L12 10l-4.5 9h-4L12 3Z" fill="currentColor" />
-            <path d="M8.2 15h7.6" stroke="#f6c453" strokeWidth="1.8" />
-        </svg>
-    );
-}
-
-function OpenCodeIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 5h14v14H5z" stroke="currentColor" strokeWidth="2.5" />
-            <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
-        </svg>
-    );
-}
 
 function AlpineIcon() {
     return (
@@ -336,7 +330,7 @@ function Index() {
                                     </span>
                                 </h1>
                                 <p className="hero-profile-tagline">
-                                    Software engineer crafting thoughtful digital experiences.
+                                    Less talk,ship the code!
                                 </p>
                                 <div className="hero-profile-status">
                                     <span className="hero-profile-status-dot" />
@@ -369,9 +363,17 @@ function Index() {
                                 </div>
                                 <div className="hero-profile-toolsets">
                                     <div className="hero-profile-skills" aria-label="Tools">
-                                        {heroTools.map(({ name, Icon, color }) => (
+                                        {heroTools.map(({ name, Icon, iconSrc, color }) => (
                                             <span className="hero-profile-skill" key={name} style={{ '--skill-accent': color }}>
-                                                <Icon className="hero-profile-skill-icon" aria-hidden="true" />
+                                                {Icon
+                                                    ? <Icon className="hero-profile-skill-icon" aria-hidden="true" />
+                                                    : <img
+                                                        className="hero-profile-skill-icon"
+                                                        src={iconSrc}
+                                                        alt=""
+                                                        aria-hidden="true"
+                                                        style={name === 'OpenCode' ? { filter: 'invert(1)' } : undefined}
+                                                    />}
                                                 {name}
                                             </span>
                                         ))}

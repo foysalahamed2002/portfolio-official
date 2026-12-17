@@ -1,8 +1,8 @@
 import Navbar from './Navbar';
 import {
   Si1Password,
-  SiAnthropic,
   SiArc,
+  SiClaude,
   SiDocker,
   SiFramer,
   SiGithub,
@@ -13,7 +13,6 @@ import {
   SiNotion,
   SiObsidian,
   SiOpenai,
-  SiRaycast,
   SiFacebook,
   SiInstagram,
   SiVercel,
@@ -31,7 +30,7 @@ const toolSections = [
     items: [
       { name: 'VS Code', detail: 'Primary IDE', mark: 'VS', color: '#4aa9f5', href: 'https://code.visualstudio.com/' },
       { name: 'Cursor', detail: 'AI code editor', mark: 'C', color: '#f4f4f5', href: 'https://cursor.com/' },
-      { name: 'Antigravity', detail: 'AI Code Editor', icon: SiRaycast, color: '#ff6b5f', href: 'https://antigravity.ai/' },
+      { name: 'Antigravity', detail: 'AI Code Editor', iconSrc: '/assets/icons/antigravity.svg', color: '#63a7ff', href: 'https://antigravity.google/' },
       { name: 'Arc', detail: 'Web browser', icon: SiArc, color: '#f2a4ff', href: 'https://arc.net/' },
       { name: 'Linear', detail: 'Project tracking', icon: SiLinear, color: '#a99bff', href: 'https://linear.app/' },
       { name: 'GitHub', detail: 'Code hosting', icon: SiGithub, color: '#f4f4f5', href: 'https://github.com/' },
@@ -51,7 +50,8 @@ const toolSections = [
       'The platforms I use to learn, create, and stay connected. A mix of AI assistants, inspiration, and communities that support my everyday workflow.',
     items: [
       { name: 'ChatGPT', detail: 'AI assistant', icon: SiOpenai, color: '#76d7b1', href: 'https://chatgpt.com/' },
-      { name: 'Claude', detail: 'AI assistant', icon: SiAnthropic, color: '#e69a72', href: 'https://claude.ai/' },
+      { name: 'Claude', detail: 'AI assistant', icon: SiClaude, color: '#e69a72', href: 'https://claude.ai/' },
+      { name: 'OpenCode', detail: 'AI coding agent', iconSrc: '/assets/icons/opencode.svg', color: '#d7d9d8', href: 'https://opencode.ai/' },
       { name: 'Gemini', detail: 'Multimodal AI', icon: SiGooglegemini, color: '#8da7ff', href: 'https://gemini.google.com/' },
       { name: 'Hugging Face', detail: 'AI models', icon: SiHuggingface, color: '#f6c95d', href: 'https://huggingface.co/' },
       { name: 'LinkedIn', detail: 'Professional network', icon: SiLinkedin, color: '#62a9ef', href: 'https://www.linkedin.com/' },
@@ -103,7 +103,11 @@ function Uses() {
                       key={item.name}
                     >
                       <span className="uses-tool-mark" style={{ '--tool-color': item.color }} aria-hidden="true">
-                        {Icon ? <Icon /> : <span className="uses-tool-letter">{item.mark}</span>}
+                        {Icon
+                          ? <Icon />
+                          : item.iconSrc
+                            ? <img src={item.iconSrc} alt="" aria-hidden="true" />
+                            : <span className="uses-tool-letter">{item.mark}</span>}
                       </span>
                       <span className="uses-tool-name">{item.name}</span>
                       <span className="uses-tool-detail">{item.detail}</span>

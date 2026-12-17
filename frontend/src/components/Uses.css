@@ -175,7 +175,8 @@
   font-size: 14px;
 }
 
-.uses-tool-mark svg {
+.uses-tool-mark svg,
+.uses-tool-mark img {
   width: 14px;
   height: 14px;
 }

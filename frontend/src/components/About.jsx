@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
-import { SiMongodb, SiMysql, SiExpress, SiReact, SiPhp, SiJavascript, SiNextdotjs,SiNestjs,SiClaude   } from "react-icons/si";
+import { SiMongodb, SiMysql, SiExpress, SiReact, SiPhp, SiJavascript, SiNextdotjs, SiNestjs, SiClaude, SiDocker, SiAmazonwebservices } from "react-icons/si";
 import { FaFlutter } from "react-icons/fa6";
 import { FaLaravel, FaGithub,FaDatabase  } from "react-icons/fa";
 import { AiFillOpenAI } from "react-icons/ai";
@@ -31,6 +31,8 @@ const skills = [
   { icon: <FaLaravel />, color: '#ff0000', name: 'Laravel' },
   { icon: <SiNextdotjs />, color: '#FFFFFF', name: 'Next.JS' },
   { icon: <SiNestjs />, color: '#FFFFFF', name: 'Nest.JS' },
+  { icon: <SiDocker />, color: '#2496ed', name: 'Docker' },
+  { icon: <SiAmazonwebservices />, color: '#ff9900', name: 'AWS' },
   { icon: <SiReact />, color: '#61DAFB', name: 'React.JS' },
   { icon: <SiReact />, color: '#61DAFB', name: 'Inertia.JS' },
   { icon: <SiPhp />, color: '#484C89', name: 'PHP' },
@@ -42,7 +44,7 @@ const skills = [
   { icon: <FaGithub />, color: '#fff', name: 'GitHub' },
   { icon: <AiFillOpenAI />, color: '#fff', name: 'OpenAi' },
   { icon: <SiClaude/>, color: 'rgb(217, 119, 87)', name: 'Claude' },
-  { icon: <SiClaude  />, color: '#fff', name: 'Open Code ' },
+  { icon: <img src="/assets/icons/opencode.svg" alt="" aria-hidden="true" style={{ width: '22px', height: '22px', filter: 'invert(1)' }} />, color: '#d7d9d8', name: 'OpenCode' },
 
 ];
 
