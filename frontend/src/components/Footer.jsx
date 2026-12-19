@@ -2,14 +2,16 @@ import {
   SiGithub,
   SiInstagram,
   SiLinkedin,
-  SiX,
+  SiX
 } from 'react-icons/si';
+import { FaDev } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/foysalahamed2002/', icon: SiGithub },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/foysal-ahamed-8015a4275/', icon: SiLinkedin },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/foysalahamed2002/', icon: SiLinkedin },
+  { label: 'Dev', href: 'https://www.dev.to/foysalahamed2002', icon: FaDev },
   { label: 'X', href: 'https://x.com/foysalahamed365', icon: SiX },
   { label: 'Instagram', href: 'https://www.instagram.com/', icon: SiInstagram },
 ];

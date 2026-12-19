@@ -12,6 +12,7 @@ import {
     SiNextdotjs,
     SiOpenai,
     SiPhp,
+    SiDevdotto,
     SiTailwindcss,
     SiVuedotjs,
     SiMysql
@@ -342,7 +343,7 @@ function Index() {
                                             <rect x="3" y="7" width="18" height="14" rx="2" />
                                             <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2" />
                                         </svg>
-                                        Junior Software Engineer <span className="hero-profile-muted">at</span>
+                                         Software Engineer <span className="hero-profile-muted">at</span>
                                         <a
                                             className="hero-profile-company"
                                             href="https://wikitechbd.com/"
@@ -433,6 +434,12 @@ function Index() {
                                                 <svg style={{ width: '22px', height: '22px' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                                                     <path fillRule="evenodd" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.52 9.52 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.85v2.75c0 .27.16.58.67.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10Z" clipRule="evenodd" />
                                                 </svg>
+                                            )
+                                        },
+                                        // dev.to
+                                         {
+                                            href: 'https://dev.to/foysalahamed2002', icon: (
+                                                <SiDevdotto style={{ width: '22px', height: '22px' }} />
                                             )
                                         },
                                         {
