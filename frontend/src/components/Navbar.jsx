@@ -63,8 +63,8 @@ function Navbar() {
       ),
     },
     {
-      label: 'Guestbook',
-      desc: 'Sign my wall',
+      label: 'Library',
+      desc: 'The AI skills in my daily workflow, the sites I keep bookmarked',
       path: '/guestbook',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
