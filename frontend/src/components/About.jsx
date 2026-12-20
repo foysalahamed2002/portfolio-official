@@ -345,7 +345,7 @@ function About() {
           lineHeight: '1.1',
           marginBottom: '32px',
         }}>
-          🌍 Let's create{' '}
+           Let's create{' '}
           <span style={{ display: 'block', color: 'rgba(200,170,255,0.9)' }}>
             something real.
           </span>
