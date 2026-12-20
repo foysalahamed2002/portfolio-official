@@ -5,6 +5,13 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
+    proxy: {
+      '/api/github-contributions': {
+        target: 'https://github.com',
+        changeOrigin: true,
+        rewrite: () => '/users/foysalahamed2002/contributions',
+      },
+    },
     watch: {
       ignored: ['**/*.tmp', '**/public/assets/**'],
     },

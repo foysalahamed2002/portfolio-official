@@ -2,6 +2,584 @@
 @tailwind components;
 @tailwind utilities;
 
+.profile-tabs-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+  color: #f4f4f6;
+}
+
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.profile-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #a6a8b3;
+  cursor: pointer;
+  padding: 12px 10px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.profile-tab.is-active {
+  color: rgba(160, 120, 255, 0.9);
+}
+
+.profile-tab.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: rgba(160, 120, 255, 0.9);
+}
+
+.profile-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.profile-card,
+.resume-experience,
+.github-card,
+.github-projects {
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 14px;
+  background: rgba(10, 11, 17, 0.88);
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.resume-grid-top {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.resume-grid-bottom {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-card {
+  padding: 22px;
+}
+
+.profile-card-title,
+.profile-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  color: #f7f7fa;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profile-card p {
+  margin: 0 0 12px;
+  color: #a9acb8;
+  line-height: 1.72;
+  font-size: 14px;
+}
+
+.resume-location strong,
+.resume-workstyle strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.resume-clock {
+  margin: 26px 0 4px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.resume-clock small {
+  color: #a9acb8;
+  font-size: 12px;
+}
+
+.resume-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+  margin-top: 14px;
+  color: #9da1ad;
+  font-size: 13px;
+}
+
+.resume-checks span::before {
+  content: "✓";
+  margin-right: 7px;
+  color: #38d5ad;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.language-item > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.language-item span {
+  color: #888b98;
+  font-size: 12px;
+}
+
+.language-bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #2a1b3b;
+}
+
+.language-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #36bea1;
+}
+
+.resume-experience {
+  padding: 22px;
+}
+
+.resume-role {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0 8px;
+}
+
+.resume-role-logo {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fff;
+}
+
+.resume-role-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.resume-role-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.resume-role-heading strong,
+.resume-role-heading span {
+  display: block;
+}
+
+.resume-role-heading span {
+  margin-top: 4px;
+  color: #9295a2;
+  font-size: 13px;
+}
+
+.resume-role-heading time {
+  flex: none;
+  color: #9295a2;
+  font-size: 12px;
+}
+
+.resume-role-copy > p {
+  margin: 14px 0 0;
+  color: #a9acb8;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.resume-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-tags span {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #11131b;
+  padding: 7px 12px;
+  color: #bfc1ca;
+  font-size: 13px;
+}
+
+.resume-tool-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.resume-tool-tags svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.certificate-grid .skeleton-image-frame {
+  width: 100%;
+  min-height: 280px;
+}
+
+.certificate-grid img {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.resume-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.resume-actions a {
+  border: 1px solid rgba(56, 213, 173, 0.35);
+  border-radius: 999px;
+  background: rgba(56, 213, 173, 0.08);
+  padding: 11px 18px;
+  color: #65dec0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.github-card,
+.github-projects {
+  padding: 18px 22px;
+}
+
+.github-card h2,
+.github-project-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 21px;
+}
+
+.github-card h2 svg {
+  width: 24px;
+  height: 24px;
+}
+
+.github-card > p {
+  margin: 12px 0 18px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.github-chart {
+  overflow-x: auto;
+  padding: 6px 0 12px;
+}
+
+.github-chart-loading {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  color: #8f929e;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+.github-months {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 8px;
+  color: #8f929e;
+  font-size: 11px;
+}
+
+.github-contribution-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-columns: minmax(8px, 1fr);
+  gap: 3px;
+  width: 100%;
+  min-height: 101px;
+  margin-left: 0;
+}
+
+.github-contribution-cell,
+.github-chart-legend i {
+  display: block;
+  border: 1px solid rgba(27, 31, 35, 0.18);
+  border-radius: 2px;
+  background: #161b22;
+}
+
+.github-contribution-cell {
+  position: relative;
+  cursor: pointer;
+  outline: none;
+}
+
+.github-contribution-cell::after {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: #090a0e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  content: attr(data-tooltip);
+  color: #f4f4f6;
+  font-size: 12px;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+  white-space: nowrap;
+}
+
+.github-contribution-cell:hover::after,
+.github-contribution-cell:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.github-contribution-cell.level-0,
+.github-chart-legend i.level-0 {
+  background: #161b22;
+}
+
+.github-contribution-cell.level-1,
+.github-chart-legend i.level-1 {
+  background: #0e4429;
+}
+
+.github-contribution-cell.level-2,
+.github-chart-legend i.level-2 {
+  background: #006d32;
+}
+
+.github-contribution-cell.level-3,
+.github-chart-legend i.level-3 {
+  background: #26a641;
+}
+
+.github-contribution-cell.level-4,
+.github-chart-legend i.level-4 {
+  background: #39d353;
+}
+
+.github-chart-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: 10px;
+  color: #8f929e;
+  font-size: 11px;
+}
+
+.github-chart-legend i {
+  width: 100%;
+  width: 11px;
+  height: 11px;
+}
+
+.github-repo-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.github-repo-count a,
+.github-project-heading a {
+  color: #aeb1bb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.github-repos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.github-repo {
+  min-height: 150px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.018);
+  padding: 16px;
+  color: #f3f3f6;
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.github-repo:hover {
+  border-color: rgba(56, 213, 173, 0.5);
+  transform: translateY(-2px);
+}
+
+.github-repo strong {
+  color: #aeb8ff;
+}
+
+.github-repo p {
+  min-height: 44px;
+  margin: 10px 0;
+  color: #b1b3bd;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.github-repo div {
+  display: flex;
+  gap: 14px;
+  color: #8f929e;
+  font-size: 12px;
+}
+
+.github-project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.github-project-list {
+  display: grid;
+  gap: 8px;
+}
+
+.github-project {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-height: 86px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  padding: 10px 0;
+}
+
+.github-project-logo {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: #171923;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.github-project-logo.muslim-hall {
+  color: #ff5a61;
+  border-color: rgba(255, 90, 97, 0.35);
+}
+
+.github-project-logo.totalbiz {
+  color: #35d7ad;
+}
+
+.github-project strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.github-project p {
+  margin: 0 0 5px;
+  color: #b1b3bd;
+  font-size: 14px;
+}
+
+.github-project span {
+  color: #8f929e;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .profile-tabs-section {
+    padding: 36px 16px 72px;
+  }
+
+  .resume-grid,
+  .language-grid,
+  .github-repos,
+  .certificate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-role-heading {
+    flex-direction: column;
+  }
+
+  .resume-role {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .resume-role-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .github-project {
+    align-items: start;
+  }
+
+  .github-repo-count {
+    align-items: flex-start;
+  }
+}
+
 .skeleton-image-frame {
   display: block;
   position: relative;

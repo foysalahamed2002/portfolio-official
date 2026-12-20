@@ -48,9 +48,14 @@ function Footer() {
 
           <div className="site-footer-column">
             <h2>Connect</h2>
-            <a href="mailto:foysalahamed.dev@gmail.com">Email Me</a>
-            <a href="https://github.com/foysalahamed2002/" target="_blank" rel="noreferrer">
-              GitHub
+            <a href="mailto:foysalahamed.dev@gmail.com">
+              Email Me
+            </a>
+            <a href="https://wa.me/+8801885486158" target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
+            <a href="https://m.me/foysalahamed2002" target="_blank" rel="noreferrer">
+              Massenger
             </a>
           </div>
         </div>

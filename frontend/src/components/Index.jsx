@@ -15,9 +15,13 @@ import {
     SiDevdotto,
     SiTailwindcss,
     SiVuedotjs,
-    SiMysql
+    SiMysql,
+    SiReact,
+    SiGit
 } from 'react-icons/si';
-import { FaDatabase } from "react-icons/fa";
+import { FaDatabase, FaGithub } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
+import moulikSolutionsLogo from '../assets/moulik-solutions.png';
 import Navbar from './Navbar';
 import SkeletonImage, { LoadingText, SkeletonText } from './SkeletonImage';
 
@@ -261,6 +265,11 @@ function HeroGridBackground() {
 
 function Index() {
     const [dhakaTime, setDhakaTime] = useState(() => dhakaTimeFormatter.format(new Date()));
+    const [profileTab, setProfileTab] = useState('resume');
+    const [githubProfile, setGithubProfile] = useState(null);
+    const [githubRepos, setGithubRepos] = useState([]);
+    const [githubContributions, setGithubContributions] = useState([]);
+    const [githubContributionCount, setGithubContributionCount] = useState('');
     const [projectImagesLoading, setProjectImagesLoading] = useState({
         berryParking: true,
         muslimHall: true,
@@ -284,6 +293,86 @@ function Index() {
         const updateDhakaTime = () => setDhakaTime(dhakaTimeFormatter.format(new Date()));
         const interval = window.setInterval(updateDhakaTime, 10000);
         return () => window.clearInterval(interval);
+    }, []);
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        Promise.all([
+            fetch('https://api.github.com/users/foysalahamed2002', { signal: controller.signal }),
+            fetch('https://api.github.com/users/foysalahamed2002/repos?per_page=100&sort=updated', { signal: controller.signal }),
+        ])
+            .then(async ([profileResponse, reposResponse]) => {
+                if (!profileResponse.ok || !reposResponse.ok) return;
+                const [profile, repos] = await Promise.all([
+                    profileResponse.json(),
+                    reposResponse.json(),
+                ]);
+                setGithubProfile(profile);
+                setGithubRepos(repos.sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 6));
+            })
+            .catch((error) => {
+                if (error.name !== 'AbortError') {
+                    setGithubProfile(null);
+                    setGithubRepos([]);
+                }
+            });
+
+        return () => controller.abort();
+    }, []);
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        fetch('/api/github-contributions', {
+            signal: controller.signal,
+        })
+            .then((response) => {
+                if (!response.ok) return null;
+                return response.text();
+            })
+            .then((payload) => {
+                if (!payload) return;
+
+                try {
+                    const calendar = JSON.parse(payload);
+                    if (calendar?.contributions?.length) {
+                        setGithubContributions(calendar.contributions);
+                        setGithubContributionCount(calendar.contributionCount);
+                    }
+                    return;
+                } catch {
+                    const documentFragment = new DOMParser().parseFromString(payload, 'text/html');
+                    const heading = documentFragment.querySelector('#js-contribution-activity-description');
+                    const tooltipElements = Array.from(documentFragment.querySelectorAll('tool-tip[for]'));
+                    const tooltipMap = new Map(
+                        tooltipElements.map((tooltip) => [
+                            tooltip.getAttribute('for'),
+                            tooltip.textContent.replace(/\s+/g, ' ').trim(),
+                        ]),
+                    );
+                    const contributions = Array.from(
+                        documentFragment.querySelectorAll('td[data-date][data-level]'),
+                    ).map((cell) => ({
+                        id: cell.id,
+                        date: cell.getAttribute('data-date'),
+                        level: Number(cell.getAttribute('data-level') || 0),
+                        tooltip: tooltipMap.get(cell.id) || '',
+                    })).sort((a, b) => a.date.localeCompare(b.date));
+
+                    if (contributions.length) {
+                        setGithubContributions(contributions);
+                        if (heading) {
+                            setGithubContributionCount(heading.textContent.replace(/\s+/g, ' ').trim());
+                        }
+                    }
+                }
+            })
+            .catch(() => {
+                setGithubContributions([]);
+            });
+
+        return () => controller.abort();
     }, []);
 
     const experiences = [
@@ -437,7 +526,7 @@ function Index() {
                                             )
                                         },
                                         // dev.to
-                                         {
+                                        {
                                             href: 'https://dev.to/foysalahamed2002', icon: (
                                                 <SiDevdotto style={{ width: '22px', height: '22px' }} />
                                             )
@@ -492,8 +581,247 @@ function Index() {
                     </div>
                 </section>
 
-                {/* ===== PROJECTS SECTION ===== */}
-                <section className="max-w-screen-xl mx-auto px-4 relative pb-8 sm:pb-16" id="work">
+                {/* ===== PROFILE TABS ===== */}
+                <section className="profile-tabs-section" id="work">
+                    <div className="profile-tabs" role="tablist" aria-label="Profile sections">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={profileTab === 'resume'}
+                            className={profileTab === 'resume' ? 'profile-tab is-active' : 'profile-tab'}
+                            onClick={() => setProfileTab('resume')}
+                        >
+                            Resume
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={profileTab === 'work'}
+                            className={profileTab === 'work' ? 'profile-tab is-active' : 'profile-tab'}
+                            onClick={() => setProfileTab('work')}
+                        >
+                            Work
+                        </button>
+                    </div>
+
+                    {profileTab === 'resume' ? (
+                        <div className="profile-panel" role="tabpanel">
+                            <div className="resume-grid resume-grid-top">
+                                <article className="profile-card resume-about">
+                                    <h2 className="profile-card-title">
+                                        <span aria-hidden="true">♙</span>
+                                        About
+                                    </h2>
+                                    <p>
+                                        I’m a software engineer and full-stack developer focused on building reliable products that ship fast and scale cleanly. I work across Laravel, React, Next.js, APIs and modern cloud infrastructure.
+                                    </p>
+                                    <p>
+                                        I enjoy turning complex ideas into focused, maintainable software with a strong product mindset.
+                                    </p>
+                                </article>
+                            </div>
+
+                            <div className="resume-grid resume-grid-bottom">
+                                <article className="profile-card resume-location">
+                                    <h2 className="profile-card-title">
+                                        <span aria-hidden="true">◎</span>
+                                        Based in
+                                    </h2>
+                                    <strong>Chattogram, Bangladesh</strong>
+                                    <div className="resume-clock">{dhakaTime} <small>GMT+6</small></div>
+                                    <p>Afternoon in Chattogram</p>
+                                </article>
+
+                                <article className="profile-card resume-workstyle">
+                                    <h2 className="profile-card-title">
+                                        <span aria-hidden="true">⌁</span>
+                                        Work
+                                    </h2>
+                                    <strong>Remote-first</strong>
+                                    <p>Comfortable working with teams across time zones.</p>
+                                    <div className="resume-checks">
+                                        <span>Remote</span><span>Async-friendly</span><span>US hours</span>
+                                        <span>UK hours</span><span>EU hours</span><span>Flexible</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                            {/* <article className="profile-card resume-languages">
+                                <h2 className="profile-card-title">
+                                    <span aria-hidden="true">Aa</span>
+                                    Languages
+                                </h2>
+                                <div className="language-grid">
+                                    {[
+                                        ['English', 'Near-native', '99%'],
+                                        ['Bangla', 'Native', '100%'],
+                                        ['Arabic', 'Reading and small talk', '45%'],
+                                    ].map(([name, level, width]) => (
+                                        <div className="language-item" key={name}>
+                                            <div><strong>{name}</strong><span>{level}</span></div>
+                                            <div className="language-bar"><i style={{ width }} /></div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </article> */}
+
+                            <article className="resume-experience">
+                                <h2 className="profile-section-title"><span aria-hidden="true">▣</span> Experience</h2>
+                                {[
+                                    ['Wiki Tech Bd', 'Junior Software Engineer', 'January 2026 - Present', 'Full-time', '/assets/images/wiki-tech-bd-logo.jpg'],
+                                    ['Moulik Solutions', 'Junior Full Stack Developer', 'January 2025 - December 2025', 'Full-time', moulikSolutionsLogo],
+                                ].map(([company, role, date, type, logo]) => (
+                                    <div className="resume-role" key={company}>
+                                        <div className="resume-role-logo">
+                                            <img src={logo} alt={`${company} logo`} width="44" height="44" />
+                                        </div>
+                                        <div className="resume-role-copy">
+                                            <div className="resume-role-heading">
+                                                <div><strong>{role}</strong><span>{company} · {type}</span></div>
+                                                <time>{date}</time>
+                                            </div>
+                                            <p>{company === 'Wiki Tech Bd'
+                                                ? 'Building and maintaining production web applications, APIs and scalable backend features.'
+                                                : 'Delivered full-stack features, database workflows and responsive product interfaces.'}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </article>
+
+                            <article className="resume-experience">
+                                <h2 className="profile-section-title"><span aria-hidden="true">✦</span> Top skills</h2>
+                                <div className="resume-tags">
+                                    {['Product Development', 'SaaS Development', 'System Architecture', 'Agentic AI Development', 'Strategic Planning'].map(skill => (
+                                        <span key={skill}>{skill}</span>
+                                    ))}
+                                </div>
+                            </article>
+
+                            <article className="resume-experience resume-tools">
+                                <h2 className="profile-section-title"><span aria-hidden="true">⌘</span> Skills and tools</h2>
+                                <div className="resume-tags resume-tool-tags">
+                                    {[
+                                        ['Laravel', SiLaravel, '#ff4d3d'],
+                                        ['PHP', SiPhp, '#777bb4'],
+                                        ['JavaScript', SiJavascript, '#f7df1e'],
+                                        ['Next.js', SiNextdotjs, '#f4f4f5'],
+                                        ['React', SiReact, '#61dafb'],
+                                        ['NestJS', SiNestjs, '#ea2845'],
+                                        ['Inertia', SiInertia, '#9553e9'],
+                                        ['Tailwind CSS', SiTailwindcss, '#38bdf8'],
+                                        ['MySQL', SiMysql, '#4479a1'],
+                                        ['Docker', SiDocker, '#2496ed'],
+                                        ['AWS', SiAmazonwebservices, '#ff9900'],
+                                        ['Git', SiGit, '#f05032'],
+                                        ['GitHub', FaGithub, '#f4f4f5'],
+                                        ['VS Code', VscVscode, '#007acc'],
+                                    ].map(([name, Icon, color]) => (
+                                        <span key={name}>
+                                            <Icon aria-hidden="true" style={{ color }} />
+                                            {name}
+                                        </span>
+                                    ))}
+                                </div>
+                            </article>
+
+                            <article className="resume-experience resume-certifications">
+                                <h2 className="profile-section-title"><span aria-hidden="true">◉</span> Certifications and Training</h2>
+                                <div className="certificate-grid">
+                                    <SkeletonImage src="/assets/images/certificate-1.png" alt="Certificate 1" width={756} height={606} frameStyle={{ borderRadius: '10px' }} loading="lazy" decoding="async" />
+                                    <SkeletonImage src="/assets/images/certificate-2.png" alt="Certificate 2" width={1448} height={1086} frameStyle={{ borderRadius: '10px' }} loading="lazy" decoding="async" />
+                                </div>
+                            </article>
+
+                            <div className="resume-actions">
+                                <a href="https://github.com/foysalahamed2002" target="_blank" rel="noreferrer">GitHub profile</a>
+                                <Link to="/contact">View contact</Link>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="profile-panel" role="tabpanel">
+                            <article className="github-card">
+                                <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.49v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.52 9.52 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.85v2.75c0 .27.16.58.67.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10Z"/></svg> GitHub</h2>
+                                <p>{githubContributionCount || (githubProfile ? `${githubProfile.public_repos} public repositories` : 'Loading GitHub contributions…')}</p>
+                                <div className="github-chart">
+                                    {githubContributions.length ? (
+                                        <>
+                                            <div className="github-months" aria-hidden="true">
+                                                {['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((month) => (
+                                                    <span key={month}>{month}</span>
+                                                ))}
+                                            </div>
+                                            <div className="github-contribution-grid" aria-label="GitHub contribution calendar">
+                                                {githubContributions.map((day) => (
+                                                    <span
+                                                        key={day.date}
+                                                        className={`github-contribution-cell level-${day.level}`}
+                                                        data-tooltip={day.tooltip || `${day.date}: level ${day.level}`}
+                                                        tabIndex="0"
+                                                        aria-label={day.tooltip || `${day.date}: level ${day.level}`}
+                                                    />
+                                                ))}
+                                            </div>
+                                            <div className="github-chart-legend">
+                                                <span>Less</span>
+                                                {[0, 1, 2, 3, 4].map((level) => (
+                                                    <i key={level} className={`level-${level}`} />
+                                                ))}
+                                                <span>More</span>
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <div className="github-chart-loading">Loading contribution calendar…</div>
+                                    )}
+                                </div>
+                                <div className="github-repo-count">
+                                    <span>Total {githubProfile?.public_repos ?? 8} repositories</span>
+                                    <a href="https://github.com/foysalahamed2002" target="_blank" rel="noreferrer">View GitHub ↗</a>
+                                </div>
+                                <div className="github-repos">
+                                    {(githubRepos.length ? githubRepos : [
+                                        { name: 'portfolio-official', html_url: 'https://github.com/foysalahamed2002/portfolio-official', description: 'Personal portfolio built with React and Vite.', language: 'JavaScript', stargazers_count: 0, forks_count: 0 },
+                                        { name: 'translation-management-system', html_url: 'https://github.com/foysalahamed2002/translation-management-system', description: 'Translation management application.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
+                                        { name: 'Task-Management-System-', html_url: 'https://github.com/foysalahamed2002/Task-Management-System-', description: 'Task management system with structured workflows.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
+                                        { name: 'inventory_management_system', html_url: 'https://github.com/foysalahamed2002/inventory_management_system', description: 'Inventory and stock management system.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
+                                    ]).slice(0, 4).map(repo => (
+                                        <a className="github-repo" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.name}>
+                                            <strong>{repo.name}</strong>
+                                            <p>{repo.description || 'GitHub repository'}</p>
+                                            <div><span>{repo.language || 'Code'}</span><span>☆ {repo.stargazers_count}</span><span>⑂ {repo.forks_count}</span></div>
+                                        </a>
+                                    ))}
+                                </div>
+                            </article>
+
+                            <article className="github-projects">
+                                <div className="github-project-heading">
+                                    <h2><span aria-hidden="true">◇</span> Projects</h2>
+                                    <a href="#featured-projects">See all</a>
+                                </div>
+                                <div className="github-project-list" id="featured-projects">
+                                    {[
+                                        ['Berry Parking', 'Core parking inventory and real-time booking marketplace', 'Laravel', 'Next.js', 'berryparking'],
+                                        ['Muslim Hall', 'A social media platform for community posts, contests and blogs', 'Laravel', 'React', 'muslim-hall'],
+                                        ['Total Biz POS', 'POS, VAT reporting and inventory platform for local businesses', 'Laravel', 'Inertia', 'totalbiz'],
+                                        ['Zencore', 'Complete ecommerce solution with a streamlined shopping experience', 'Laravel', 'React', 'zencore'],
+                                    ].map(([name, description, tech1, tech2, logo]) => (
+                                        <div className="github-project" key={name}>
+                                            <div className={`github-project-logo ${logo}`}>{name.charAt(0)}</div>
+                                            <div>
+                                                <strong>{name}</strong>
+                                                <p>{description}</p>
+                                                <span>◉ {tech1}, {tech2}</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </article>
+                        </div>
+                    )}
+                </section>
+
+                {/* ===== LEGACY PROJECTS SECTION ===== */}
+                <section style={{ display: 'none' }} className="max-w-screen-xl mx-auto px-4 relative pb-8 sm:pb-16" id="legacy-work">
                     <h2
                         className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center sm:border-b-2"
                         style={{ color: "white", borderColor: "rgb(112, 33, 186)" }}
@@ -661,7 +989,7 @@ function Index() {
                 </section>
 
                 {/* ===== WORK EXPERIENCE ===== */}
-                <section className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
+                <section style={{ display: 'none' }} className="max-w-screen-xl mx-auto px-4 pb-12" id='connect'>
                     <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max max-w-full mx-auto text-center sm:border-2 rounded-md"
                         style={{ color: "white", borderColor: "rgb(112, 33, 186)" }}>
                         Work Experiences
@@ -704,7 +1032,7 @@ function Index() {
                 </section>
 
                 {/* ===== CERTIFICATIONS ===== */}
-                <section className="max-w-screen-xl mx-auto px-4 pb-12">
+                <section style={{ display: 'none' }} className="max-w-screen-xl mx-auto px-4 pb-12">
                     <h2 className="text-3xl sm:text-[40px] bg-[#111] relative z-10 font-bold px-4 py-2 w-max mx-auto text-center sm:border-2 rounded-md"
                         style={{ color: "white", borderColor: "rgb(112, 33, 186)" }}>
                         Certifications and Training
