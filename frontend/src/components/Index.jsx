@@ -613,10 +613,15 @@ function Index() {
                                         About
                                     </h2>
                                     <p>
-                                        I’m a software engineer and full-stack developer focused on building reliable products that ship fast and scale cleanly. I work across Laravel, React, Next.js, APIs and modern cloud infrastructure.
+                                        I’m a full-stack software engineer and product builder who enjoys turning complex ideas into scalable, high-quality digital products. I combine a passion for clean architecture and thoughtful software design with a product focused mindset.
                                     </p>
                                     <p>
-                                        I enjoy turning complex ideas into focused, maintainable software with a strong product mindset.
+                                        Over the years, I’ve worked across different software projects, building applications from the ground up and contributing to products that solve real-world business problems. My experience includes developing ERP systems, POS solutions, SaaS platforms, social platforms, and modern web applications, with a strong focus on performance, scalability and user experience.
+                                    </p>
+                                    <p>
+                                        My journey started at Moulik Solutions, where I worked on software systems and projects for large organizations, NGOs and businesses, gaining hands-on experience in solving real-world operational challenges. I later joined Wiki Tech BD as a Software Engineer, where I worked on large-scale software projects, contributed to enterprise solutions and helped maintain and scale backend infrastructure.
+
+                                        These experiences shaped my approach to software engineering, teaching me how to build reliable systems, handle complex business requirements, and deliver solutions that make a real difference.
                                     </p>
                                 </article>
                             </div>
@@ -724,18 +729,18 @@ function Index() {
                                 </div>
                             </article>
 
-                            <article className="resume-experience resume-certifications">
+                            {/* <article className="resume-experience resume-certifications">
                                 <h2 className="profile-section-title"><span aria-hidden="true">◉</span> Certifications and Training</h2>
                                 <div className="certificate-grid">
                                     <SkeletonImage src="/assets/images/certificate-1.png" alt="Certificate 1" width={756} height={606} frameStyle={{ borderRadius: '10px' }} loading="lazy" decoding="async" />
                                     <SkeletonImage src="/assets/images/certificate-2.png" alt="Certificate 2" width={1448} height={1086} frameStyle={{ borderRadius: '10px' }} loading="lazy" decoding="async" />
                                 </div>
-                            </article>
+                            </article> */}
 
-                            <div className="resume-actions">
+                            {/* <div className="resume-actions">
                                 <a href="https://github.com/foysalahamed2002" target="_blank" rel="noreferrer">GitHub profile</a>
                                 <Link to="/contact">View contact</Link>
-                            </div>
+                            </div> */}
                         </div>
                     ) : (
                         <div className="profile-panel" role="tabpanel">
@@ -779,9 +784,9 @@ function Index() {
                                 </div>
                                 <div className="github-repos">
                                     {(githubRepos.length ? githubRepos : [
-                                        { name: 'portfolio-official', html_url: 'https://github.com/foysalahamed2002/portfolio-official', description: 'Personal portfolio built with React and Vite.', language: 'JavaScript', stargazers_count: 0, forks_count: 0 },
-                                        { name: 'translation-management-system', html_url: 'https://github.com/foysalahamed2002/translation-management-system', description: 'Translation management application.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
-                                        { name: 'Task-Management-System-', html_url: 'https://github.com/foysalahamed2002/Task-Management-System-', description: 'Task management system with structured workflows.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
+                                        { name: 'foysalahamed2002/manageX', html_url: 'https://github.com/foysalahamed2002/ManageX', description: 'ManageX is a modern, scalable platform that streamlines workflows and centralizes workforce and business management.', language: 'JavaScript', stargazers_count: 0, forks_count: 0 },
+                                        { name: 'foysalahamed2002/transora', html_url: 'https://github.com/foysalahamed2002/transora', description: 'A high performance Laravel 12 translation API secured with Sanctum, delivering CRUD in under 200ms and 100k+ JSON exports in under 500ms.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
+                                        { name: 'foysalahamed2002/taskPilot', html_url: 'https://github.com/foysalahamed2002/taskPilot', description: 'TaskPilot is a modern workspace for organizing tasks, managing projects, and boosting team productivity.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
                                         { name: 'inventory_management_system', html_url: 'https://github.com/foysalahamed2002/inventory_management_system', description: 'Inventory and stock management system.', language: 'PHP', stargazers_count: 0, forks_count: 0 },
                                     ]).slice(0, 4).map(repo => (
                                         <a className="github-repo" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.name}>
