@@ -125,7 +125,7 @@
 .resume-checks span::before {
   content: "✓";
   margin-right: 7px;
-  color: #38d5ad;
+  color: rgba(160, 120, 255, 0.9);
 }
 
 .language-grid {
@@ -216,6 +216,67 @@
   color: #a9acb8;
   line-height: 1.7;
   font-size: 14px;
+}
+
+.resume-role-highlights {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+}
+
+.resume-role-highlights::before {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: 1px;
+  content: "";
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.resume-role-highlights li {
+  position: relative;
+}
+
+.resume-role-highlights li::before {
+  position: absolute;
+  top: 4px;
+  left: -18px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(160, 120, 255, 0.9);
+  border-radius: 50%;
+  background: #0a0b11;
+  content: "";
+}
+
+.resume-role-highlight-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 5px;
+  color: #a9acb8;
+  font-size: 14px;
+}
+
+.resume-role-highlight-heading strong,
+.resume-role-highlights p strong {
+  color: #e8e8ec;
+  font-weight: 700;
+}
+
+.resume-role-highlights p {
+  margin: 7px 0 0;
+  color: #a9acb8;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.resume-role-highlights p span {
+  color: #4bc28c;
 }
 
 .resume-tags {

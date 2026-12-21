@@ -574,11 +574,11 @@ function Index() {
                     </div>
 
                     {/* Scroll down button */}
-                    <div className="hero-profile-scroll">
+                    {/* <div className="hero-profile-scroll">
                         <a className="hero-profile-button hero-profile-projects-button" href="#work">
                             Recent Works
                         </a>
-                    </div>
+                    </div> */}
                 </section>
 
                 {/* ===== PROFILE TABS ===== */}
@@ -646,7 +646,7 @@ function Index() {
                                     <p>Comfortable working with teams across time zones.</p>
                                     <div className="resume-checks">
                                         <span>Remote</span><span>Async-friendly</span><span>US hours</span>
-                                        <span>UK hours</span><span>EU hours</span><span>Flexible</span>
+                                        <span>UK hours</span><span>EU hours</span><span>Flexible schedule</span>
                                     </div>
                                 </article>
                             </div>
@@ -685,9 +685,50 @@ function Index() {
                                                 <div><strong>{role}</strong><span>{company} · {type}</span></div>
                                                 <time>{date}</time>
                                             </div>
-                                            <p>{company === 'Wiki Tech Bd'
-                                                ? 'Building and maintaining production web applications, APIs and scalable backend features.'
-                                                : 'Delivered full-stack features, database workflows and responsive product interfaces.'}</p>
+                                            {company === 'Wiki Tech Bd' ? (
+                                                <ul className="resume-role-highlights">
+                                                    <li>
+                                                        <div className="resume-role-highlight-heading">
+                                                            <strong>Working as a Software Engineer using Laravel, Next.js, Inertia.js,MySQL and Devops where I
+                                                                develop and maintain scalable web applications including ERP systems for shipping and garments
+                                                                companies, POS software, and a social media platform, while also building RESTful APIs, optimizing
+                                                                database performance, and ensuring smooth frontend backend integration.
+                                                            </strong>
+                                                            {/* <span>· 2 successful batches</span> */}
+                                                        </div>
+                                                        {/* <p>I <strong>co-taught both batches</strong> and was also the <strong>support instructor</strong> for batch 1, alongside lead instructor <strong>Ahmed Shamim Hassan Shaon</strong>.</p> */}
+                                                    </li>
+                                                    <li>
+                                                        <div className="resume-role-highlight-heading">
+                                                            <strong>Building and maintaining production web applications, APIs and scaling backend infrastructure.</strong>
+                                                            {/* <span>· Free</span> */}
+                                                        </div>
+                                                        {/* <p>I <strong>taught it to <span>1,200+ students</span></strong> online.</p> */}
+                                                    </li>
+                                                </ul>
+                                            ) : (
+                                                <ul className="resume-role-highlights">
+                                                    <li>
+                                                        <div className="resume-role-highlight-heading">
+                                                                <strong>
+                                                                    As a Junior Full Stack Developer, I developed and maintained web applications using Laravel and the MERN stack, focusing on RESTful API development, backend optimization, and dynamic frontend interfaces. Worked on Task Management and Project Management Systems, ensuring seamless frontend-backend integration.
+                                                                </strong>
+                                                            {/* <span>· 2 successful batches</span> */}
+                                                        </div>
+                                                        {/* <p>I <strong>co-taught both batches</strong> and was also the <strong>support instructor</strong> for batch 1, alongside lead instructor <strong>Ahmed Shamim Hassan Shaon</strong>.</p> */}
+                                                    </li>
+                                                    <li>
+                                                        <div className="resume-role-highlight-heading">
+                                                                <strong>
+                                                                    Enhanced system performance by writing optimized database queries, troubleshooting issues, and
+                                                                    ensuring seamless integration across different modules.
+                                                                    </strong>
+                                                            {/* <span>· Free</span> */}
+                                                        </div>
+                                                        {/* <p>I <strong>taught it to <span>1,200+ students</span></strong> online.</p> */}
+                                                    </li>
+                                                </ul>
+                                            )}
                                         </div>
                                     </div>
                                 ))}
