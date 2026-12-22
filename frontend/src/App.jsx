@@ -13,6 +13,7 @@ const BookCall = lazy(() => import('./components/BookCall.jsx'));
 const Contact = lazy(() => import('./components/Contact.jsx'));
 const Uses = lazy(() => import('./components/Uses.jsx'));
 const Library = lazy(() => import('./components/Library.jsx'));
+const Projects = lazy(() => import('./components/Projects.jsx'));
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/book-call" element={<BookCall />} />
           <Route path="/uses" element={<Uses />} />
           <Route path="/library" element={<Library />} />
+          <Route path="/projects" element={<Projects />} />
         </Routes>
       </Suspense>
       <Footer />

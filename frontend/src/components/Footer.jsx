@@ -35,7 +35,7 @@ function Footer() {
           <nav className="site-footer-column" aria-label="General">
             <h2>General</h2>
             <Link to="/">Home</Link>
-            <Link to="/#work">Projects</Link>
+            <Link to="/projects">Projects</Link>
             <Link to="/uses">Uses</Link>
           </nav>
 

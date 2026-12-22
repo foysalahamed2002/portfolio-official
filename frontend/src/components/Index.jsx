@@ -801,7 +801,7 @@ function Index() {
                             <article className="github-projects">
                                 <div className="github-project-heading">
                                     <h2><span aria-hidden="true">◇</span> Projects</h2>
-                                    <a href="#featured-projects">See all</a>
+                                    <Link to="/projects">See all</Link>
                                 </div>
                                 <div className="github-project-list" id="featured-projects">
                                     {[

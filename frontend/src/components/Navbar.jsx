@@ -45,7 +45,7 @@ function Navbar() {
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
-    { label: 'Projects', path: '/#work' },
+    { label: 'Projects', path: '/projects' },
   ];
 
   const moreLinks = [
