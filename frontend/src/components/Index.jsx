@@ -580,7 +580,7 @@ function Index() {
                         </a>
                     </div> */}
                 </section>
-
+                {/* profile section */}
                 {/* ===== PROFILE TABS ===== */}
                 <section className="profile-tabs-section" id="work">
                     <div className="profile-tabs" role="tablist" aria-label="Profile sections">
