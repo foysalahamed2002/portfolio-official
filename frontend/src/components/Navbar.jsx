@@ -5,7 +5,9 @@ function Navbar() {
   const location = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const dropdownRef = useRef(null);
   const mobileMenuRef = useRef(null);
 

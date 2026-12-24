@@ -106,7 +106,7 @@ function About() {
             marginBottom: '48px',
           }}>
             Nice to meet you.<br />
-            I'm <span style={{ fontStyle: 'italic', color: '#ccc' }}>Foysal</span>
+            I'm <span style={{ fontStyle: 'italic', color: '#ccc' }}>Foysal Ahamed</span>
           </h1>
 
           {/* Two-column: text left, slider right */}

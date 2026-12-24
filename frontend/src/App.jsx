@@ -2,12 +2,13 @@
 import './App.css';
 import './Font.css';
 import './Output.css';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import Index from './components/Index.jsx';
 import Footer from './components/Footer.jsx';
 import Navbar from './components/Navbar.jsx';
 
 import { BrowserRouter, Routes, Route, useLocation } from "react-router";
+import { applyRouteMetadata } from './seo';
 
 const About = lazy(() => import('./components/About.jsx'));
 const BookCall = lazy(() => import('./components/BookCall.jsx'));
@@ -27,6 +28,9 @@ function App() {
 
 function AppContent() {
   const location = useLocation();
+  useEffect(() => {
+    applyRouteMetadata(location.pathname);
+  }, [location.pathname]);
   const knownPaths = ['/', '/about', '/contact', '/book-call', '/uses', '/library', '/projects', '/404'];
   const isNotFound = location.pathname === '/404' ||
     (location.pathname !== '/' &&
