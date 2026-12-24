@@ -5,8 +5,9 @@ import './Output.css';
 import { lazy, Suspense } from 'react';
 import Index from './components/Index.jsx';
 import Footer from './components/Footer.jsx';
+import Navbar from './components/Navbar.jsx';
 
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router";
 
 const About = lazy(() => import('./components/About.jsx'));
 const BookCall = lazy(() => import('./components/BookCall.jsx'));
@@ -14,10 +15,26 @@ const Contact = lazy(() => import('./components/Contact.jsx'));
 const Uses = lazy(() => import('./components/Uses.jsx'));
 const Library = lazy(() => import('./components/Library.jsx'));
 const Projects = lazy(() => import('./components/Projects.jsx'));
+const NotFound = lazy(() => import('./components/NotFound.jsx'));
 
 function App() {
   return (
     <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  )
+}
+
+function AppContent() {
+  const location = useLocation();
+  const knownPaths = ['/', '/about', '/contact', '/book-call', '/uses', '/library', '/projects', '/404'];
+  const isNotFound = location.pathname === '/404' ||
+    (location.pathname !== '/' &&
+    !knownPaths.includes(location.pathname));
+
+  return (
+    <>
+      {isNotFound && <Navbar />}
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -27,11 +44,13 @@ function App() {
           <Route path="/uses" element={<Uses />} />
           <Route path="/library" element={<Library />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/404" element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
       <Footer />
-    </BrowserRouter>
-  )
+    </>
+  );
 }
 
 export default App

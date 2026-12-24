@@ -87,6 +87,13 @@
   font-weight: 700;
 }
 
+.profile-card-title-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: rgba(160, 120, 255, 0.95);
+}
+
 .profile-card p {
   margin: 0 0 12px;
   color: #a9acb8;

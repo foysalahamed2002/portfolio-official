@@ -1,0 +1,107 @@
+.not-found-page {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-height: 100vh;
+    place-items: start center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(39, 52, 100, 0.14), transparent 24rem),
+        #090a10;
+    color: #f4f4f7;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+}
+
+.not-found-content {
+    width: min(720px, calc(100% - 40px));
+    margin-top: 13vh;
+}
+
+.not-found-icon {
+    display: grid;
+    width: 84px;
+    height: 84px;
+    margin: 195px auto 41px;;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    background: rgba(10, 12, 19, 0.96);
+    color: #aeb6c8;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+    font-size: 38px;
+}
+
+.not-found-content h1 {
+    margin: 0 0 16px;
+    color: #f7f7f9;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.not-found-content p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #a8aabd;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.55;
+}
+
+.not-found-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 34px;
+}
+
+.not-found-button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 22px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    background: rgba(22, 24, 34, 0.92);
+    color: #f5f5f7;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.not-found-button-primary {
+    border-color: rgba(38, 197, 183, 0.18);
+    background: rgb(139, 92, 246);
+    box-shadow: 0 12px 30px rgba(24, 138, 125, 0.28);
+}
+
+.not-found-button:hover {
+    transform: translateY(-2px);
+    background: #252936;
+}
+
+.not-found-button-primary:hover {
+    background: rgb(87, 57, 156);
+}
+
+.not-found-button svg {
+    flex: 0 0 auto;
+    font-size: 20px;
+}
+
+@media (max-width: 560px) {
+    .not-found-content {
+        margin-top: 10vh;
+    }
+
+    .not-found-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .not-found-button {
+        width: 100%;
+    }
+}
