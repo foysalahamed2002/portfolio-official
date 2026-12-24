@@ -5,8 +5,28 @@
       "destination": "/api/github-contributions"
     },
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/book-call",
+      "destination": "/book-call/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/uses",
+      "destination": "/uses/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/index.html"
+    },
+    {
+      "source": "/library",
+      "destination": "/library/index.html"
     }
   ]
 }

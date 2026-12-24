@@ -1,0 +1,15 @@
+Foysal Ahamed
+
+Foysal Ahamed is a software developer based in Chattogram, Bangladesh. He works with Laravel, PHP, React.js, Next.js, NestJS, MySQL, Docker and Amazon Web Services.
+
+Portfolio: https://foysalahamed.vercel.app/
+About: https://foysalahamed.vercel.app/about
+Projects: https://foysalahamed.vercel.app/projects
+Contact: https://foysalahamed.vercel.app/contact
+Tools: https://foysalahamed.vercel.app/uses
+
+Professional profiles:
+- GitHub: https://github.com/foysalahamed2002/
+- LinkedIn: https://www.linkedin.com/in/foysalahamed2002
+- Dev.to: https://dev.to/foysalahamed2002
+- X: https://x.com/foysalahamed365

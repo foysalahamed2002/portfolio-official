@@ -19,7 +19,7 @@ import {
     SiReact,
     SiGit
 } from 'react-icons/si';
-import { FaDatabase, FaGithub } from "react-icons/fa";
+import { FaBriefcase, FaDatabase, FaGithub, FaMapMarkerAlt, FaUserAlt } from "react-icons/fa";
 import { VscVscode } from "react-icons/vsc";
 import moulikSolutionsLogo from '../assets/moulik-solutions.png';
 import Navbar from './Navbar';
@@ -609,7 +609,7 @@ function Index() {
                             <div className="resume-grid resume-grid-top">
                                 <article className="profile-card resume-about">
                                     <h2 className="profile-card-title">
-                                        <span aria-hidden="true">♙</span>
+                                        <FaUserAlt className="profile-card-title-icon" aria-hidden="true" />
                                         About
                                     </h2>
                                     <p>
@@ -629,7 +629,7 @@ function Index() {
                             <div className="resume-grid resume-grid-bottom">
                                 <article className="profile-card resume-location">
                                     <h2 className="profile-card-title">
-                                        <span aria-hidden="true">◎</span>
+                                        <FaMapMarkerAlt className="profile-card-title-icon" aria-hidden="true" />
                                         Based in
                                     </h2>
                                     <strong>Chattogram, Bangladesh</strong>
@@ -639,7 +639,7 @@ function Index() {
 
                                 <article className="profile-card resume-workstyle">
                                     <h2 className="profile-card-title">
-                                        <span aria-hidden="true">⌁</span>
+                                        <FaBriefcase className="profile-card-title-icon" aria-hidden="true" />
                                         Work
                                     </h2>
                                     <strong>Remote-first</strong>

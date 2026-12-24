@@ -2,33 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://foysalahamed.vercel.app/</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://foysalahamed.vercel.app/about</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
-  <!-- Book call page -->
   <url>
     <loc>https://foysalahamed.vercel.app/book-call</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
- <url>
+  <url>
     <loc>https://foysalahamed.vercel.app/contact</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
-   <url>
+  <url>
     <loc>https://foysalahamed.vercel.app/uses</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://foysalahamed.vercel.app/projects</loc>
+  </url>
+  <url>
+    <loc>https://foysalahamed.vercel.app/library</loc>
   </url>
 </urlset>
