@@ -248,12 +248,13 @@ function Library() {
 
           <article className="library-featured">
             <div className="library-featured-art">
-              <div className="library-course-screen">
+              <img src="/assets/images/mysql-for-developers.jpg" alt="mysqlDeveloperPicture" />
+              {/* <div className="library-course-screen">
                 <span>Introduction</span>
                 <strong>Course<br />introduction</strong>
                 <small>MySQL for Developers</small>
-              </div>
-              <div className="library-course-presenter" aria-hidden="true">MySQL<br />for developers</div>
+              </div> */}
+              {/* <div className="library-course-presenter" aria-hidden="true">MySQL<br />for developers</div> */}
             </div>
             <div className="library-featured-copy">
               <div className="library-featured-tags">
