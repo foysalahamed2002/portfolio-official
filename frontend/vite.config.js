@@ -13,7 +13,7 @@ export default defineConfig({
       },
     },
     watch: {
-      ignored: ['**/*.tmp', '**/public/assets/**'],
+      ignored: ['**/*.tmp'],
     },
   },
 })

@@ -66,6 +66,7 @@ const bookmarks = [
     domain: 'roadmap.sh',
     href: 'https://roadmap.sh/',
     art: 'roadmap',
+    image: '/assets/images/roadmapSh.png',
   },
   {
     name: 'React Bits',
@@ -74,6 +75,7 @@ const bookmarks = [
     domain: 'reactbits.dev',
     href: 'https://reactbits.dev/',
     art: 'react-bits',
+    image: '/assets/images/react-bits.jpg',
   },
   {
     name: 'Shots',
@@ -90,6 +92,7 @@ const bookmarks = [
     domain: 'free-for.dev',
     href: 'https://free-for.dev/',
     art: 'free-dev',
+    image: '/assets/images/free-for-dev.png',
   },
 ];
 
@@ -279,7 +282,8 @@ function Library() {
                 rel="noreferrer"
                 key={bookmark.name}
               >
-                <span className={`library-bookmark-art library-art-${bookmark.art}`}>
+                <span className={`library-bookmark-art library-art-${bookmark.art}${bookmark.image ? ' library-bookmark-art-has-image' : ''}`}>
+                  {bookmark.image && <img className="library-bookmark-image" src={bookmark.image} alt="" />}
                   <span className="library-bookmark-category">{bookmark.category}</span>
                   <strong>{bookmark.name}</strong>
                   <span className="library-art-caption">{bookmark.domain}</span>

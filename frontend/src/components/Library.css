@@ -800,6 +800,19 @@
   background: #18181c;
 }
 
+.library-bookmark-art-has-image {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.library-bookmark-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .library-bookmark-art::before,
 .library-bookmark-art::after {
   position: absolute;
@@ -810,6 +823,11 @@
 .library-bookmark-art::before {
   inset: 0;
   opacity: 0.75;
+}
+
+.library-bookmark-art.library-bookmark-art-has-image::before {
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.76));
+  opacity: 1;
 }
 
 .library-bookmark-art strong,
