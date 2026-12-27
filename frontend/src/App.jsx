@@ -15,6 +15,7 @@ const BookCall = lazy(() => import('./components/BookCall.jsx'));
 const Contact = lazy(() => import('./components/Contact.jsx'));
 const Uses = lazy(() => import('./components/Uses.jsx'));
 const Library = lazy(() => import('./components/Library.jsx'));
+const Blog = lazy(() => import('./components/Blog.jsx'));
 const Projects = lazy(() => import('./components/Projects.jsx'));
 const NotFound = lazy(() => import('./components/NotFound.jsx'));
 
@@ -31,7 +32,7 @@ function AppContent() {
   useEffect(() => {
     applyRouteMetadata(location.pathname);
   }, [location.pathname]);
-  const knownPaths = ['/', '/about', '/contact', '/book-call', '/uses', '/library', '/projects', '/404'];
+  const knownPaths = ['/', '/about', '/contact', '/book-call', '/uses', '/library', '/blog', '/projects', '/404'];
   const isNotFound = location.pathname === '/404' ||
     (location.pathname !== '/' &&
     !knownPaths.includes(location.pathname));
@@ -47,6 +48,7 @@ function AppContent() {
           <Route path="/book-call" element={<BookCall />} />
           <Route path="/uses" element={<Uses />} />
           <Route path="/library" element={<Library />} />
+          <Route path="/blog" element={<Blog />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />

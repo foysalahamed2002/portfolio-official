@@ -37,6 +37,11 @@ export const routeMetadata = {
     description: 'Explore developer resources, repositories and learning resources collected by Foysal Ahamed.',
     type: 'CollectionPage',
   },
+  '/blog': {
+    title: 'Blog | Foysal Ahamed',
+    description: 'Stay tuned. Magic is happening',
+    type: 'Blog',
+  },
 };
 
 function setMeta(attribute, key, content) {

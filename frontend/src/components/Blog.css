@@ -1,0 +1,21 @@
+.blog-page {
+  min-height: 100vh;
+  background: #09090b;
+  color: #f2f1f5;
+  font-family: 'Inter', 'Spartan', sans-serif;
+}
+
+.blog-main {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 104px 24px;
+  text-align: center;
+}
+
+.blog-main h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}

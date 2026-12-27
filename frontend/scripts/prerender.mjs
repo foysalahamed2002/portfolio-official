@@ -15,6 +15,7 @@ const routes = [
   ['/book-call', 'Book a Call with Foysal Ahamed', 'Schedule a call with Foysal Ahamed to discuss software development projects, opportunities or professional collaboration.', 'ContactPage'],
   ['/uses', 'Tools Used by Foysal Ahamed | Developer Setup', 'Review the software, development tools and platforms used by Foysal Ahamed to build and ship digital products.', 'WebPage'],
   ['/library', 'Foysal Ahamed | Developer Library', 'Explore developer resources, repositories and learning resources collected by Foysal Ahamed.', 'CollectionPage'],
+  ['/blog', 'Blog | Foysal Ahamed', 'Stay tuned. Magic is happening', 'Blog'],
 ];
 
 const personId = `${baseUrl}/#person`;

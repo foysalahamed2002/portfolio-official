@@ -6,6 +6,7 @@ import BookCall from '../src/components/BookCall.jsx';
 import Contact from '../src/components/Contact.jsx';
 import Uses from '../src/components/Uses.jsx';
 import Library from '../src/components/Library.jsx';
+import Blog from '../src/components/Blog.jsx';
 import Projects from '../src/components/Projects.jsx';
 import NotFound from '../src/components/NotFound.jsx';
 import Navbar from '../src/components/Navbar.jsx';
@@ -18,6 +19,7 @@ const pages = {
   '/contact': Contact,
   '/uses': Uses,
   '/library': Library,
+  '/blog': Blog,
   '/projects': Projects,
   '/404': NotFound,
 };
