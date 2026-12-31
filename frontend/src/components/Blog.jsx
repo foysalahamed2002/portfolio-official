@@ -6,7 +6,7 @@ function Blog() {
     <div className="blog-page">
       <Navbar />
       <main className="blog-main">
-        <h1>Stay tuned. Magic is happening</h1>
+        <h1>Stay tuned Magic is happening</h1>
       </main>
     </div>
   );
