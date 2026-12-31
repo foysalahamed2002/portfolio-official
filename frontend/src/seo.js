@@ -3,8 +3,8 @@ const IMAGE_URL = `${BASE_URL}/assets/images/foysal-website-hero.jpg`;
 
 export const routeMetadata = {
   '/': {
-    title: 'Foysal Ahamed | Software Developer & Full Stack Developer',
-    description: 'Foysal Ahamed is a software developer based in Chattogram, Bangladesh, specializing in Laravel, React.js and full-stack web development. Explore his portfolio, projects and professional experience.',
+    title: 'Foysal Ahamed | Full Stack Software Developer',
+    description: 'Foysal Ahamed is a software developer based in Chattogram, Bangladesh, specializing in Laravel, Next.js,DevOps and full-stack web development. Explore his portfolio, projects and professional experience.',
     type: 'ProfilePage',
   },
   '/about': {
