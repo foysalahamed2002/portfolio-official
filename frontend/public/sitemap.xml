@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://foysalahamed.vercel.app/</loc>
+    <image:image>
+      <image:loc>https://foysalahamed.vercel.app/assets/images/foysal.png</image:loc>
+      <image:caption>Foysal Ahamed, Full Stack Software Developer from Chattogram, Bangladesh.</image:caption>
+      <image:title>Foysal Ahamed profile photo</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://foysalahamed.vercel.app/about</loc>

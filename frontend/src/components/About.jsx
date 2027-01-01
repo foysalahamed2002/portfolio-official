@@ -105,7 +105,7 @@ function About() {
             color: '#fff',
             marginBottom: '48px',
           }}>
-            Nice to meet you.<br />
+            Full Stack Developer<br />
             I'm <span style={{ fontStyle: 'italic', color: '#ccc' }}>Foysal Ahamed</span>
           </h1>
 
@@ -121,14 +121,14 @@ function About() {
                 color: '#888',
                 marginBottom: '24px',
               }}>
-                I transform complex ideas into high-speed, scalable web products. As an engineering-driven developer, I focus on the entire stack—prioritizing clean architecture, seamless performance, and modern solutions that drive real value.
+                I am Foysal Ahamed, a Full Stack Software Developer based in Chattogram, Bangladesh. I build web applications with PHP and Laravel, JavaScript, React.js, and Next.js.
               </p>
               <p style={{
                 fontSize: '16px', lineHeight: '1.8',
                 color: '#888',
                 marginBottom: '24px',
               }}>
-                Beyond writing code, I understand the product lifecycle—how to build, ship, and scale meaningful products in a fast-paced environment.
+                My work includes Laravel and PHP applications, React and Next.js interfaces, MERN stack development, MySQL data stores, and REST API development.
               </p>
               <p style={{
                 fontSize: '16px', lineHeight: '1.8',

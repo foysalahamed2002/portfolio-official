@@ -403,11 +403,12 @@ function Index() {
                                 <div className="hero-profile-avatar">
                                     <img
                                         src="/assets/images/foysal.png"
-                                        alt="Foysal Ahamed"
+                                        alt="Foysal Ahamed, Full Stack Software Developer from Chattogram, Bangladesh."
                                         loading="eager"
                                         decoding="async"
                                         width="144"
                                         height="144"
+                                        fetchPriority="high"
                                     />
                                 </div>
                                 <h1 className="hero-profile-name">
@@ -420,7 +421,7 @@ function Index() {
                                     </span>
                                 </h1>
                                 <p className="hero-profile-tagline">
-                                    Less talk,ship the code!
+                                    Full Stack Software Developer in Chattogram, Bangladesh
                                 </p>
                                 <div className="hero-profile-status">
                                     <span className="hero-profile-status-dot" />

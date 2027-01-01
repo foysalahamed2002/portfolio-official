@@ -4,13 +4,16 @@ import { pathToFileURL } from 'node:url';
 import {
   absoluteUrl,
   createStructuredData,
+  PROFILE_IMAGE_ALT,
+  PROFILE_IMAGE_HEIGHT,
+  PROFILE_IMAGE_URL,
+  PROFILE_IMAGE_WIDTH,
   routeMetadata,
   SITE_URL,
 } from '../src/seo.js';
 
 const distDir = path.resolve('dist');
 const ssrFile = path.resolve('.prerender/prerender-entry.js');
-const imageUrl = `${SITE_URL}/assets/images/foysal-website-hero.jpg`;
 const routes = Object.keys(routeMetadata).filter((pathname) => !routeMetadata[pathname].noindex);
 
 function escapeHtml(value) {
@@ -35,13 +38,16 @@ function metadataHead(pathname) {
     <meta property="og:url" content="${pageUrl}" />
     <meta property="og:title" content="${escapeHtml(page.title)}" />
     <meta property="og:description" content="${escapeHtml(page.description)}" />
-    <meta property="og:image" content="${imageUrl}" />
-    <meta property="og:image:alt" content="Foysal Ahamed, full-stack software developer" />
+    <meta property="og:image" content="${PROFILE_IMAGE_URL}" />
+    <meta property="og:image:alt" content="${escapeHtml(PROFILE_IMAGE_ALT)}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="${PROFILE_IMAGE_WIDTH}" />
+    <meta property="og:image:height" content="${PROFILE_IMAGE_HEIGHT}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
-    <meta name="twitter:image" content="${imageUrl}" />
-    <meta name="twitter:image:alt" content="Foysal Ahamed, full-stack software developer" />
+    <meta name="twitter:image" content="${PROFILE_IMAGE_URL}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(PROFILE_IMAGE_ALT)}" />
     <script type="application/ld+json" data-portfolio-jsonld="true">${structuredData}</script>`;
 }
 

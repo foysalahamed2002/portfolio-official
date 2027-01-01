@@ -1,4 +1,8 @@
 export const SITE_URL = 'https://foysalahamed.vercel.app';
+export const PROFILE_IMAGE_URL = `${SITE_URL}/assets/images/foysal.png`;
+export const PROFILE_IMAGE_ALT = 'Foysal Ahamed, Full Stack Software Developer from Chattogram, Bangladesh.';
+export const PROFILE_IMAGE_WIDTH = 736;
+export const PROFILE_IMAGE_HEIGHT = 981;
 export const SOCIAL_PROFILES = [
   'https://github.com/foysalahamed2002/',
   'https://www.linkedin.com/in/foysalahamed2002/',
@@ -36,14 +40,14 @@ const SELECTED_PROJECTS = [
 
 export const routeMetadata = {
   '/': {
-    title: 'Foysal Ahamed | Software Developer in Chattogram',
-    description: 'Foysal Ahamed is a full-stack software developer in Chattogram, Bangladesh, building web applications with PHP, Laravel, React, Next.js, MySQL, and REST APIs.',
+    title: 'Foysal Ahamed | Full Stack Software Developer in Chattogram',
+    description: 'Foysal Ahamed is a Full Stack Software Developer in Chattogram, Bangladesh, building web applications with PHP, Laravel, React.js, Next.js, MySQL, and REST APIs.',
     type: 'ProfilePage',
     breadcrumb: 'Home',
   },
   '/about': {
-    title: 'About Foysal Ahamed | Full-Stack Developer',
-    description: 'Learn about Foysal Ahamed, a full-stack software developer based in Chattogram, Bangladesh, and his experience building web applications with Laravel, React, and Next.js.',
+    title: 'About Foysal Ahamed | Full Stack Developer in Bangladesh',
+    description: 'Learn about Foysal Ahamed, a Full Stack Developer in Bangladesh based in Chattogram, working with PHP, Laravel, JavaScript, React.js, Next.js, MySQL, and REST APIs.',
     type: 'AboutPage',
     breadcrumb: 'About',
   },
@@ -102,6 +106,7 @@ export function createStructuredData(pathname) {
 
   const personId = `${SITE_URL}/#person`;
   const websiteId = `${SITE_URL}/#website`;
+  const imageId = `${PROFILE_IMAGE_URL}#profile-image`;
   const pageUrl = absoluteUrl(pathname);
   const pageId = `${pageUrl}#webpage`;
   const graph = [
@@ -110,9 +115,9 @@ export function createStructuredData(pathname) {
       '@id': personId,
       name: 'Foysal Ahamed',
       url: SITE_URL,
-      image: `${SITE_URL}/assets/images/foysal.png`,
+      image: { '@id': imageId },
       jobTitle: 'Full Stack Software Developer',
-      description: 'Full-stack software developer based in Chattogram, Bangladesh, working with PHP, Laravel, React.js, Next.js, JavaScript, MySQL, REST APIs, and DevOps tools.',
+      description: 'Full Stack Software Developer based in Chattogram, Bangladesh, working with PHP, Laravel, JavaScript, React.js, Next.js, MERN stack technologies, MySQL, and REST APIs.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Chattogram',
@@ -127,6 +132,10 @@ export function createStructuredData(pathname) {
         'JavaScript',
         'MySQL',
         'REST API development',
+        'MERN stack development',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
         'DevOps',
         'Docker',
         'Amazon Web Services',
@@ -137,6 +146,15 @@ export function createStructuredData(pathname) {
         url: 'https://wikitechbd.com/',
       },
       sameAs: SOCIAL_PROFILES,
+    },
+    {
+      '@type': 'ImageObject',
+      '@id': imageId,
+      url: PROFILE_IMAGE_URL,
+      contentUrl: PROFILE_IMAGE_URL,
+      width: PROFILE_IMAGE_WIDTH,
+      height: PROFILE_IMAGE_HEIGHT,
+      caption: PROFILE_IMAGE_ALT,
     },
     {
       '@type': 'WebSite',
@@ -155,6 +173,7 @@ export function createStructuredData(pathname) {
       description: page.description,
       isPartOf: { '@id': websiteId },
       about: { '@id': personId },
+      ...(pathname === '/' ? { primaryImageOfPage: { '@id': imageId } } : {}),
       ...(pathname === '/' || pathname === '/about'
         ? { mainEntity: { '@id': personId } }
         : {}),
@@ -270,13 +289,16 @@ export function applyRouteMetadata(pathname) {
   }
   setMeta('property', 'og:title', page.title);
   setMeta('property', 'og:description', page.description);
-  setMeta('property', 'og:image', `${SITE_URL}/assets/images/foysal-website-hero.jpg`);
-  setMeta('property', 'og:image:alt', 'Foysal Ahamed, full-stack software developer');
+  setMeta('property', 'og:image', PROFILE_IMAGE_URL);
+  setMeta('property', 'og:image:alt', PROFILE_IMAGE_ALT);
+  setMeta('property', 'og:image:type', 'image/png');
+  setMeta('property', 'og:image:width', String(PROFILE_IMAGE_WIDTH));
+  setMeta('property', 'og:image:height', String(PROFILE_IMAGE_HEIGHT));
 
   setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:title', page.title);
   setMeta('name', 'twitter:description', page.description);
-  setMeta('name', 'twitter:image', `${SITE_URL}/assets/images/foysal-website-hero.jpg`);
-  setMeta('name', 'twitter:image:alt', 'Foysal Ahamed, full-stack software developer');
+  setMeta('name', 'twitter:image', PROFILE_IMAGE_URL);
+  setMeta('name', 'twitter:image:alt', PROFILE_IMAGE_ALT);
   setStructuredData(pathname);
 }

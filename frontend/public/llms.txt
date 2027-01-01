@@ -1,6 +1,6 @@
 # Foysal Ahamed
 
-> Foysal Ahamed is a full-stack software developer based in Chattogram, Bangladesh. He builds web applications and works with PHP, Laravel, React.js, Next.js, JavaScript, MySQL, REST APIs, and DevOps tools.
+> Foysal Ahamed is a Full Stack Software Developer based in Chattogram, Bangladesh. He builds web applications and works with PHP, Laravel, React.js, Next.js, JavaScript, MERN stack technologies, MySQL, REST APIs, and DevOps tools.
 
 ## Portfolio
 - [Home](https://foysalahamed.vercel.app/): Professional profile, skills, experience, and selected work.

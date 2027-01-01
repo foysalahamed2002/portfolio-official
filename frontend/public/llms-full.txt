@@ -1,11 +1,12 @@
 # Foysal Ahamed — Portfolio Overview
 
 ## Identity
-Foysal Ahamed is a full-stack software developer based in Chattogram, Bangladesh. His portfolio describes work building and maintaining web applications, business software, APIs, and user-facing product interfaces.
+Foysal Ahamed is a Full Stack Software Developer based in Chattogram, Bangladesh. His portfolio describes work building and maintaining web applications, business software, APIs, and user-facing product interfaces.
 
 ## Development areas
 - Backend development: PHP and Laravel.
-- Frontend development: React.js, Next.js, JavaScript, and Inertia.js.
+- Frontend development: JavaScript, React.js, Next.js, and Inertia.js.
+- Full-stack development: MERN stack technologies, MySQL, and REST API development.
 - Data: MySQL and database performance.
 - APIs: REST API design and development.
 - Delivery and operations: Docker, Amazon Web Services (AWS), and DevOps practices.
