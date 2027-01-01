@@ -1,15 +1,30 @@
-Foysal Ahamed
+# Foysal Ahamed
 
-Foysal Ahamed is a software developer based in Chattogram, Bangladesh. He works with Laravel, PHP, React.js, Next.js, NestJS, MySQL, Docker and Amazon Web Services.
+> Foysal Ahamed is a full-stack software developer based in Chattogram, Bangladesh. He builds web applications and works with PHP, Laravel, React.js, Next.js, JavaScript, MySQL, REST APIs, and DevOps tools.
 
-Portfolio: https://foysalahamed.vercel.app/
-About: https://foysalahamed.vercel.app/about
-Projects: https://foysalahamed.vercel.app/projects
-Contact: https://foysalahamed.vercel.app/contact
-Tools: https://foysalahamed.vercel.app/uses
+## Portfolio
+- [Home](https://foysalahamed.vercel.app/): Professional profile, skills, experience, and selected work.
+- [About](https://foysalahamed.vercel.app/about): Background, technology stack, and education.
+- [Projects](https://foysalahamed.vercel.app/projects): Selected web applications and project descriptions.
+- [Contact](https://foysalahamed.vercel.app/contact): Professional contact options and profiles.
+- [Book a call](https://foysalahamed.vercel.app/book-call): Schedule a conversation.
+- [Developer tools](https://foysalahamed.vercel.app/uses): Tools and platforms used for development.
+- [Developer library](https://foysalahamed.vercel.app/library): Learning resources and bookmarks.
+- [Blog](https://foysalahamed.vercel.app/blog): Blog landing page.
 
-Professional profiles:
-- GitHub: https://github.com/foysalahamed2002/
-- LinkedIn: https://www.linkedin.com/in/foysalahamed2002
-- Dev.to: https://dev.to/foysalahamed2002
-- X: https://x.com/foysalahamed365
+## Selected work
+- Berry Parking: A smart-parking marketplace for finding and booking private parking spaces.
+- Muslim Hall: A community platform for posts, contests, blogs, and conversations.
+- Total Biz POS: Point-of-sale and inventory software with business tools for Bangladesh.
+- Zencore: An e-commerce application.
+- Professional experience also includes ERP, POS, task management, and project management systems.
+
+## Professional profiles
+- [GitHub](https://github.com/foysalahamed2002/)
+- [LinkedIn](https://www.linkedin.com/in/foysalahamed2002/)
+- [Dev.to](https://dev.to/foysalahamed2002)
+- [X](https://x.com/foysalahamed365)
+- [Facebook](https://www.facebook.com/foysalahamed2002)
+
+For the detailed portfolio overview, see [llms-full.txt](https://foysalahamed.vercel.app/llms-full.txt).
+For crawlable public pages, see the [XML sitemap](https://foysalahamed.vercel.app/sitemap.xml).

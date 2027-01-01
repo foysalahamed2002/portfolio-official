@@ -424,7 +424,7 @@ function Index() {
                                 </p>
                                 <div className="hero-profile-status">
                                     <span className="hero-profile-status-dot" />
-                                    <Link to="/contact ">Open to new conversations</Link>
+                                    <Link to="/contact">Open to new conversations</Link>
                                 </div>
                                 <div className="hero-profile-meta">
                                     <span>
@@ -443,12 +443,12 @@ function Index() {
                                             Wiki Tech BD
                                         </a>
                                     </span>
-                                    <span aria-label={`Dhaka, Bangladesh, local time ${dhakaTime}`}>
+                                    <span aria-label={`Chattogram, Bangladesh, local time ${dhakaTime}`}>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                                             <circle cx="12" cy="10" r="2.5" />
                                         </svg>
-                                        Chittagong <span className="hero-profile-muted">·</span> {dhakaTime}
+                                        Chattogram <span className="hero-profile-muted">·</span> {dhakaTime}
                                     </span>
                                 </div>
                                 <div className="hero-profile-toolsets">

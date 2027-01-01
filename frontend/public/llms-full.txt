@@ -1,0 +1,48 @@
+# Foysal Ahamed — Portfolio Overview
+
+## Identity
+Foysal Ahamed is a full-stack software developer based in Chattogram, Bangladesh. His portfolio describes work building and maintaining web applications, business software, APIs, and user-facing product interfaces.
+
+## Development areas
+- Backend development: PHP and Laravel.
+- Frontend development: React.js, Next.js, JavaScript, and Inertia.js.
+- Data: MySQL and database performance.
+- APIs: REST API design and development.
+- Delivery and operations: Docker, Amazon Web Services (AWS), and DevOps practices.
+
+The portfolio also lists NestJS, Node.js, Express.js, and MongoDB among its tools and technologies.
+
+## Professional experience described on the portfolio
+The resume section lists a Junior Software Engineer role at Wiki Tech BD beginning in January 2026 and a Junior Full Stack Developer role at Moulik Solutions from January through December 2025. It describes work on ERP systems, point-of-sale software, social platforms, REST APIs, database optimization, and frontend/backend integration.
+
+The portfolio also describes task management and project management systems developed during the Moulik Solutions role. These descriptions are summaries from the portfolio; consult the [About page](https://foysalahamed.vercel.app/about) and [home page](https://foysalahamed.vercel.app/) for the current source content.
+
+## Selected projects
+### Berry Parking
+A smart-parking marketplace connecting drivers with private parking spaces through live inventory and real-time booking. The portfolio lists Next.js, TypeScript, MySQL, and AWS.
+
+### Muslim Hall
+A community platform for creating posts, joining contests, publishing blogs, and participating in conversations. The portfolio lists Laravel, React.js, Inertia.js, MySQL, and AWS.
+
+### Total Biz POS
+A point-of-sale and inventory platform for businesses in Bangladesh, with VAT reporting, mobile banking, courier workflows, and local commerce tools. The portfolio lists Laravel, Inertia.js, React.js, and AWS.
+
+### Zencore
+An e-commerce application for product discovery, checkout, and store management. The portfolio lists Laravel, React, Inertia.js, MySQL, and Docker.
+
+## Portfolio navigation
+- Home and professional profile: https://foysalahamed.vercel.app/
+- About and background: https://foysalahamed.vercel.app/about
+- Selected projects: https://foysalahamed.vercel.app/projects
+- Contact and social profiles: https://foysalahamed.vercel.app/contact
+- Book a call: https://foysalahamed.vercel.app/book-call
+- Development tools: https://foysalahamed.vercel.app/uses
+- Developer library: https://foysalahamed.vercel.app/library
+- Blog landing page: https://foysalahamed.vercel.app/blog
+
+## Official profiles linked from the portfolio
+- GitHub: https://github.com/foysalahamed2002/
+- LinkedIn: https://www.linkedin.com/in/foysalahamed2002/
+- Dev.to: https://dev.to/foysalahamed2002
+- X: https://x.com/foysalahamed365
+- Facebook: https://www.facebook.com/foysalahamed2002

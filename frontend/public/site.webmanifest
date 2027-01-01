@@ -1,0 +1,21 @@
+{
+  "name": "Foysal Ahamed | Software Developer",
+  "short_name": "Foysal Ahamed",
+  "description": "Portfolio of Foysal Ahamed, a full-stack software developer in Chattogram, Bangladesh.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "/assets/images/foysalFavicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/name-logo-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

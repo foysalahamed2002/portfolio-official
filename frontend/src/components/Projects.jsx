@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import './Projects.css';
@@ -79,10 +79,6 @@ function Arrow({ size = 18 }) {
 function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [search, setSearch] = useState('');
-
-  useEffect(() => {
-    document.title = 'Projects — Foysal Ahamed';
-  }, []);
 
   const visibleProjects = projects.filter((project) => {
     const matchesFilter = activeFilter === 'All' || project.category === activeFilter;

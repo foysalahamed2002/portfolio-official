@@ -1,48 +1,212 @@
-const BASE_URL = 'https://foysalahamed.vercel.app';
-const IMAGE_URL = `${BASE_URL}/assets/images/foysal-website-hero.jpg`;
+export const SITE_URL = 'https://foysalahamed.vercel.app';
+export const SOCIAL_PROFILES = [
+  'https://github.com/foysalahamed2002/',
+  'https://www.linkedin.com/in/foysalahamed2002/',
+  'https://dev.to/foysalahamed2002',
+  'https://x.com/foysalahamed365',
+  'https://www.facebook.com/foysalahamed2002',
+];
+
+const SELECTED_PROJECTS = [
+  {
+    name: 'Berry Parking',
+    description: 'A UK smart-parking marketplace connecting drivers with private parking spaces through live inventory and real-time booking.',
+    url: 'https://berryparking.com/',
+    technologies: ['Next.js', 'TypeScript', 'MySQL', 'AWS'],
+  },
+  {
+    name: 'Muslim Hall',
+    description: 'A community platform for creating posts, joining contests, publishing blogs, and growing meaningful conversations.',
+    url: 'https://muslimhall.com/',
+    technologies: ['Laravel', 'React.js', 'Inertia.js', 'MySQL', 'AWS'],
+  },
+  {
+    name: 'Total Biz POS',
+    description: 'A Bangladesh-ready POS and inventory platform with VAT reporting, mobile banking, courier workflows, and local commerce tools.',
+    url: 'https://totalbizpos.com/',
+    technologies: ['Laravel', 'Inertia.js', 'React.js', 'AWS'],
+  },
+  {
+    name: 'Zencore',
+    description: 'A complete ecommerce experience with streamlined product discovery, checkout, and store management.',
+    url: 'https://zencore.ekramahmed.com/',
+    technologies: ['Laravel', 'React', 'Inertia.js', 'MySQL', 'Docker'],
+  },
+];
 
 export const routeMetadata = {
   '/': {
-    title: 'Foysal Ahamed | Full Stack Software Developer',
-    description: 'Foysal Ahamed is a software developer based in Chattogram, Bangladesh, specializing in Laravel, Next.js,DevOps and full-stack web development. Explore his portfolio, projects and professional experience.',
+    title: 'Foysal Ahamed | Software Developer in Chattogram',
+    description: 'Foysal Ahamed is a full-stack software developer in Chattogram, Bangladesh, building web applications with PHP, Laravel, React, Next.js, MySQL, and REST APIs.',
     type: 'ProfilePage',
+    breadcrumb: 'Home',
   },
   '/about': {
-    title: 'About Foysal Ahamed | Software Developer',
-    description: 'Learn about Foysal Ahamed, a software developer in Chattogram, Bangladesh, including his background, technology stack and professional experience.',
-    type: 'ProfilePage',
+    title: 'About Foysal Ahamed | Full-Stack Developer',
+    description: 'Learn about Foysal Ahamed, a full-stack software developer based in Chattogram, Bangladesh, and his experience building web applications with Laravel, React, and Next.js.',
+    type: 'AboutPage',
+    breadcrumb: 'About',
   },
   '/projects': {
-    title: 'Projects by Foysal Ahamed | Software Developer',
-    description: 'Explore projects and open-source work by Foysal Ahamed, featuring modern web applications and full-stack development.',
+    title: 'Projects by Foysal Ahamed | Web Development',
+    description: 'Explore Foysal Ahamed’s selected web projects, including a parking marketplace, a community platform, point-of-sale and inventory software, and e-commerce applications.',
     type: 'CollectionPage',
+    breadcrumb: 'Projects',
   },
   '/contact': {
     title: 'Contact Foysal Ahamed | Software Developer',
-    description: 'Contact Foysal Ahamed for software development conversations, collaboration opportunities and professional enquiries.',
+    description: 'Contact Foysal Ahamed, a software developer in Chattogram, Bangladesh, about software development, collaboration, or professional opportunities.',
     type: 'ContactPage',
+    breadcrumb: 'Contact',
   },
   '/book-call': {
     title: 'Book a Call with Foysal Ahamed',
-    description: 'Schedule a call with Foysal Ahamed to discuss software development projects, opportunities or professional collaboration.',
+    description: 'Schedule a conversation with Foysal Ahamed about a software project, professional opportunity, or collaboration.',
     type: 'ContactPage',
+    breadcrumb: 'Book a Call',
   },
   '/uses': {
-    title: 'Tools Used by Foysal Ahamed | Developer Setup',
-    description: 'Review the software, development tools and platforms used by Foysal Ahamed to build and ship digital products.',
+    title: 'Developer Tools and Setup | Foysal Ahamed',
+    description: 'Explore the development tools, software, and platforms Foysal Ahamed uses to build web applications.',
     type: 'WebPage',
+    breadcrumb: 'Uses',
   },
   '/library': {
-    title: 'Foysal Ahamed | Developer Library',
-    description: 'Explore developer resources, repositories and learning resources collected by Foysal Ahamed.',
+    title: 'Developer Library and Resources | Foysal Ahamed',
+    description: 'Browse developer resources, AI coding skills, and learning materials collected by Foysal Ahamed.',
     type: 'CollectionPage',
+    breadcrumb: 'Library',
   },
   '/blog': {
     title: 'Blog | Foysal Ahamed',
-    description: 'Stay tuned. Magic is happening',
-    type: 'Blog',
+    description: 'Visit Foysal Ahamed’s blog. New articles and updates will be published here.',
+    type: 'WebPage',
+    breadcrumb: 'Blog',
+  },
+  '/404': {
+    title: 'Page Not Found | Foysal Ahamed',
+    description: 'The requested page could not be found.',
+    type: 'WebPage',
+    breadcrumb: 'Page Not Found',
+    noindex: true,
   },
 };
+
+export function absoluteUrl(pathname) {
+  return `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+}
+
+export function createStructuredData(pathname) {
+  const page = routeMetadata[pathname];
+  if (!page || page.noindex) return null;
+
+  const personId = `${SITE_URL}/#person`;
+  const websiteId = `${SITE_URL}/#website`;
+  const pageUrl = absoluteUrl(pathname);
+  const pageId = `${pageUrl}#webpage`;
+  const graph = [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Foysal Ahamed',
+      url: SITE_URL,
+      image: `${SITE_URL}/assets/images/foysal.png`,
+      jobTitle: 'Full Stack Software Developer',
+      description: 'Full-stack software developer based in Chattogram, Bangladesh, working with PHP, Laravel, React.js, Next.js, JavaScript, MySQL, REST APIs, and DevOps tools.',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Chattogram',
+        addressCountry: 'BD',
+      },
+      knowsAbout: [
+        'Full-stack software development',
+        'PHP',
+        'Laravel',
+        'React.js',
+        'Next.js',
+        'JavaScript',
+        'MySQL',
+        'REST API development',
+        'DevOps',
+        'Docker',
+        'Amazon Web Services',
+      ],
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Wiki Tech BD',
+        url: 'https://wikitechbd.com/',
+      },
+      sameAs: SOCIAL_PROFILES,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: `${SITE_URL}/`,
+      name: 'Foysal Ahamed',
+      description: 'Portfolio of Foysal Ahamed, a full-stack software developer in Chattogram, Bangladesh.',
+      publisher: { '@id': personId },
+      inLanguage: 'en',
+    },
+    {
+      '@type': ['WebPage', page.type],
+      '@id': pageId,
+      url: pageUrl,
+      name: page.title,
+      description: page.description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': personId },
+      ...(pathname === '/' || pathname === '/about'
+        ? { mainEntity: { '@id': personId } }
+        : {}),
+      ...(pathname === '/projects'
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: SELECTED_PROJECTS.map((project, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                item: {
+                  '@type': 'CreativeWork',
+                  name: project.name,
+                  description: project.description,
+                  url: project.url,
+                  creator: { '@id': personId },
+                  keywords: project.technologies,
+                },
+              })),
+            },
+          }
+        : {}),
+      ...(pathname === '/'
+        ? {}
+        : { breadcrumb: { '@id': `${pageId}#breadcrumb` } }),
+      inLanguage: 'en',
+    },
+  ];
+
+  if (pathname !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${pageId}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${SITE_URL}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: page.breadcrumb,
+          item: pageUrl,
+        },
+      ],
+    });
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
 
 function setMeta(attribute, key, content) {
   let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
@@ -56,6 +220,10 @@ function setMeta(attribute, key, content) {
 
 function setCanonical(url) {
   let element = document.head.querySelector('link[rel="canonical"]');
+  if (!url) {
+    element?.remove();
+    return;
+  }
   if (!element) {
     element = document.createElement('link');
     element.setAttribute('rel', 'canonical');
@@ -65,62 +233,12 @@ function setCanonical(url) {
 }
 
 function setStructuredData(pathname) {
-  const page = routeMetadata[pathname] || routeMetadata['/'];
-  const personId = `${BASE_URL}/#person`;
-  const websiteId = `${BASE_URL}/#website`;
-  const data = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': personId,
-      name: 'Foysal Ahamed',
-      url: BASE_URL,
-      image: `${BASE_URL}/assets/images/foysal.png`,
-      jobTitle: 'Junior Software Engineer',
-      description: 'Software developer based in Chattogram, Bangladesh, with experience in Laravel, PHP, React.js, Next.js and full-stack web development.',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Chattogram',
-        addressCountry: 'BD',
-      },
-      knowsAbout: ['Laravel', 'PHP', 'JavaScript', 'React.js', 'Next.js', 'NestJS', 'MySQL', 'Docker', 'Amazon Web Services', 'Full-stack web development'],
-      worksFor: {
-        '@type': 'Organization',
-        name: 'Wiki Tech BD',
-        url: 'https://wikitechbd.com/',
-      },
-      sameAs: [
-        'https://github.com/foysalahamed2002/',
-        'https://www.linkedin.com/in/foysalahamed2002',
-        'https://dev.to/foysalahamed2002',
-        'https://x.com/foysalahamed365',
-        'https://www.facebook.com/foysalahamed2002',
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: BASE_URL,
-      name: 'Foysal Ahamed',
-      description: 'Personal portfolio of Foysal Ahamed, software developer.',
-      publisher: { '@id': personId },
-      inLanguage: 'en',
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': page.type,
-      '@id': pathname === '/' ? `${BASE_URL}/#webpage` : `${BASE_URL}${pathname}/#webpage`,
-      url: `${BASE_URL}${pathname === '/' ? '/' : pathname}`,
-      name: page.title,
-      description: page.description,
-      isPartOf: { '@id': websiteId },
-      about: { '@id': personId },
-      inLanguage: 'en',
-    },
-  ];
-
   let script = document.head.querySelector('script[data-portfolio-jsonld]');
+  const data = createStructuredData(pathname);
+  if (!data) {
+    script?.remove();
+    return;
+  }
   if (!script) {
     script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -131,28 +249,34 @@ function setStructuredData(pathname) {
 }
 
 export function applyRouteMetadata(pathname) {
-  const page = routeMetadata[pathname] || routeMetadata['/'];
-  const url = `${BASE_URL}${pathname === '/' ? '/' : pathname}`;
+  const page = routeMetadata[pathname] || routeMetadata['/404'];
+  const pageUrl = routeMetadata[pathname] && !page.noindex
+    ? absoluteUrl(pathname)
+    : null;
 
   document.title = page.title;
-  setCanonical(url);
+  setCanonical(pageUrl);
   setMeta('name', 'description', page.description);
   setMeta('name', 'author', 'Foysal Ahamed');
-  setMeta('name', 'robots', 'index, follow');
+  setMeta('name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow');
 
   setMeta('property', 'og:type', page.type === 'ProfilePage' ? 'profile' : 'website');
   setMeta('property', 'og:site_name', 'Foysal Ahamed');
   setMeta('property', 'og:locale', 'en_US');
-  setMeta('property', 'og:url', url);
+  if (pageUrl) {
+    setMeta('property', 'og:url', pageUrl);
+  } else {
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+  }
   setMeta('property', 'og:title', page.title);
   setMeta('property', 'og:description', page.description);
-  setMeta('property', 'og:image', IMAGE_URL);
-  setMeta('property', 'og:image:alt', 'Foysal Ahamed, software developer');
+  setMeta('property', 'og:image', `${SITE_URL}/assets/images/foysal-website-hero.jpg`);
+  setMeta('property', 'og:image:alt', 'Foysal Ahamed, full-stack software developer');
 
   setMeta('name', 'twitter:card', 'summary_large_image');
   setMeta('name', 'twitter:title', page.title);
   setMeta('name', 'twitter:description', page.description);
-  setMeta('name', 'twitter:image', IMAGE_URL);
-  setMeta('name', 'twitter:image:alt', 'Foysal Ahamed, software developer');
+  setMeta('name', 'twitter:image', `${SITE_URL}/assets/images/foysal-website-hero.jpg`);
+  setMeta('name', 'twitter:image:alt', 'Foysal Ahamed, full-stack software developer');
   setStructuredData(pathname);
 }

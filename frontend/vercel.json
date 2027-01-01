@@ -27,6 +27,10 @@
     {
       "source": "/library",
       "destination": "/library/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
     }
   ]
 }

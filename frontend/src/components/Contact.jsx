@@ -125,7 +125,7 @@ function Contact() {
             <span className="contact-status-dot" aria-hidden="true" />
             <span>Open to new conversations</span>
           </div>
-          <span className="contact-location">Dhaka, Bangladesh <span aria-hidden="true">·</span> GMT+6</span>
+          <span className="contact-location">Chattogram, Bangladesh <span aria-hidden="true">·</span> GMT+6</span>
         </section>
 
         <section className="contact-section" aria-labelledby="contact-work-title">

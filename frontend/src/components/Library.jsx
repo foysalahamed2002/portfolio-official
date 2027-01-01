@@ -251,7 +251,7 @@ function Library() {
 
           <article className="library-featured">
             <div className="library-featured-art">
-              <img src="/assets/images/mysql-for-developers.jpg" alt="mysqlDeveloperPicture" />
+              <img src="/assets/images/mysql-for-developers.jpg" alt="MySQL for Developers book cover" />
               {/* <div className="library-course-screen">
                 <span>Introduction</span>
                 <strong>Course<br />introduction</strong>
